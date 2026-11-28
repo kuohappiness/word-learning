@@ -280,7 +280,7 @@ def write_md(review, issues):
                     ws = '、'.join(
                         f'{w["w"]}' + (f' {w["zhuyin"]}' if w['zhuyin'] else '') + ('' if w['status'] == 'ok' else f' {STATUS[w["status"]]}')
                         for w in s['words'])
-                    L += [f'  {n}. {s["gloss"]}{note}　例：{ws}']
+                    L += [f'  {n}. {s["gloss"]}{note}' + (f'　例：{ws}' if ws else '')]
                 if rg['dict_defs']:
                     L += [f'  - 辭典釋義：' + ' ／ '.join(rg['dict_defs'][:4])]
             if rc['extra']:

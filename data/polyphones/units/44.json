@@ -1,0 +1,57 @@
+{
+  "unit": 44,
+  "page": 47,
+  "chars": {
+    "嵌": [
+      { "book": "ㄑㄧㄢ", "senses": [
+        { "gloss": "把東西填進空隙裡", "words": ["鑲嵌"] }
+      ]},
+      { "book": "ㄎㄢˇ", "senses": [
+        { "gloss": "地名用字", "words": ["赤嵌樓"] }
+      ]}
+    ],
+    "強": [
+      { "book": "ㄑㄧㄤˊ", "senses": [
+        { "gloss": "健壯、有力", "words": ["強健", "強壯", "強勁"] },
+        { "gloss": "勢力大的", "words": ["強大", "列強"] },
+        { "gloss": "比較好、勝過", "words": ["堅強"] },
+        { "gloss": "數量稍微多一點", "words": [] }
+      ]},
+      { "book": "ㄑㄧㄤˇ", "senses": [
+        { "gloss": "逼迫、使人做不願意的事", "words": ["勉強", "強人所難", "強顏歡笑"] }
+      ]},
+      { "book": "ㄐㄧㄤˋ", "senses": [
+        { "gloss": "固執、不順從", "words": ["倔強"] }
+      ]}
+    ],
+    "闕": [
+      { "book": "ㄑㄩㄝˋ", "senses": [
+        { "gloss": "古代宮殿門外兩側的高臺；也指皇宮", "words": ["宮闕", "城闕"] }
+      ]},
+      { "book": "ㄑㄩㄝ", "senses": [
+        { "gloss": "缺少、遺漏，同「缺」", "words": ["闕失"] },
+        { "gloss": "空缺的樣子", "words": ["付之闕如"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "強", "book": "ㄑㄧㄤˊ", "what": "例詞「強暴」「強占」", "reason": "不適合兒少" },
+    { "char": "嵌", "book": "ㄑㄧㄢ", "what": "例詞「嵌入」", "reason": "辭典沒有這個詞" },
+    { "char": "闕", "book": "ㄑㄩㄝ", "what": "例詞「闕漏」", "reason": "辭典沒有這個詞" }
+  ],
+  "practice": [
+    { "type": "word", "char": "嵌", "word": "赤嵌樓" },
+    { "type": "word", "char": "強", "word": "強壯" },
+    { "type": "word", "char": "闕", "word": "宮闕" },
+    { "type": "word", "char": "強", "word": "勉強" },
+    { "type": "sentence", "char": "強", "word": "堅強", "text": "他是個意志堅強的人。" },
+    { "type": "sentence", "char": "強", "word": "倔強", "text": "靠著倔強的個性，她終於贏得比賽。" },
+    { "type": "sentence", "char": "闕", "word": "闕失", "text": "這份報告還有些闕失，需要再補充。" },
+    { "type": "sentence", "char": "嵌", "word": "鑲嵌", "text": "這座教堂的窗戶鑲嵌著彩色玻璃。" },
+    { "type": "pick", "char": "強", "word": "強人所難", "text": "他不想唱歌，我們就別強人所難。" },
+    { "type": "pick", "char": "強", "word": "強顏歡笑", "text": "輸了比賽，她仍強顏歡笑地恭喜對手。" },
+    { "type": "pick", "char": "闕", "word": "城闕", "text": "古詩裡常寫到遠方的城闕。" },
+    { "type": "pick", "char": "闕", "word": "付之闕如", "text": "這個問題的資料目前付之闕如。" },
+    { "type": "pick", "char": "強", "word": "富國強兵", "text": "古代許多君王都想富國強兵。" }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "unit": 47,
+  "page": 50,
+  "chars": {
+    "鮮": [
+      { "book": "ㄒㄧㄢ", "senses": [
+        { "gloss": "味道美好", "words": ["鮮美", "鮮味"] },
+        { "gloss": "新鮮的海產等", "words": ["海鮮", "生鮮"] },
+        { "gloss": "新的、不陳舊的", "words": ["鮮果", "鮮花"] },
+        { "gloss": "顏色明亮", "words": ["鮮明", "鮮豔"] }
+      ]},
+      { "book": "ㄒㄧㄢˇ", "senses": [
+        { "gloss": "少", "words": ["鮮少"] }
+      ]}
+    ],
+    "興": [
+      { "book": "ㄒㄧㄥ", "senses": [
+        { "gloss": "創辦、建立", "words": ["興辦", "興建"] },
+        { "gloss": "旺盛", "words": ["興盛", "興隆", "興旺"] },
+        { "gloss": "發動、開始做", "words": ["大興土木"] },
+        { "gloss": "振作、使興盛", "words": ["振興", "復興"] }
+      ]},
+      { "book": "ㄒㄧㄥˋ", "senses": [
+        { "gloss": "興致、趣味", "words": ["興趣", "興致", "助興"] },
+        { "gloss": "快樂、高興", "words": ["興高采烈", "高興"] }
+      ]}
+    ],
+    "繫": [
+      { "book": "ㄒㄧˋ", "senses": [
+        { "gloss": "連接、關聯", "words": ["聯繫", "維繫"] },
+        { "gloss": "掛念", "words": ["繫念"] }
+      ]},
+      { "book": "ㄐㄧˋ", "senses": [
+        { "gloss": "打結、綁", "words": ["繫鞋帶"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "繫", "book": "ㄒㄧˋ", "what": "例詞「繫頸」", "reason": "不適合兒少" },
+    { "char": "鮮", "book": "ㄒㄧㄢˇ", "what": "例詞「鮮有」", "reason": "辭典沒有這個詞" },
+    { "char": "繫", "book": "ㄐㄧˋ", "what": "例詞「繫領帶」", "reason": "辭典沒有這個詞" }
+  ],
+  "practice": [
+    { "type": "word", "char": "鮮", "word": "鮮少" },
+    { "type": "word", "char": "鮮", "word": "海鮮" },
+    { "type": "word", "char": "興", "word": "興盛" },
+    { "type": "word", "char": "繫", "word": "聯繫" },
+    { "type": "pick", "char": "繫", "word": "繫鞋帶", "text": "出門前，他蹲下來繫鞋帶。" },
+    { "type": "pick", "char": "興", "word": "興高采烈", "text": "他們一群人興高采烈地爬上山頂。" },
+    { "type": "pick", "char": "鮮", "word": "鮮少", "text": "他這段時間鮮少出門，專心準備考試。" },
+    { "type": "pick", "char": "鮮", "word": "鮮明", "text": "這幅畫的顏色很鮮明。" },
+    { "type": "pick", "char": "興", "word": "乘興而來", "text": "大家乘興而來，盡興而歸。" },
+    { "type": "pick", "char": "繫", "word": "解鈴還須繫鈴人", "text": "解鈴還須繫鈴人，問題要由他自己解決。" }
+  ]
+}

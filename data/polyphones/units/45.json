@@ -1,0 +1,45 @@
+{
+  "unit": 45,
+  "page": 48,
+  "chars": {
+    "曲": [
+      { "book": "ㄑㄩ", "senses": [
+        { "gloss": "彎彎的、不直的", "words": ["彎曲", "曲線"] },
+        { "gloss": "彎起來", "words": ["曲膝"] },
+        { "gloss": "不正確、不合理", "words": ["曲解", "是非曲直"] },
+        { "gloss": "委婉、順從", "words": ["曲從", "委曲求全"] }
+      ]},
+      { "book": "ㄑㄩˇ", "senses": [
+        { "gloss": "歌曲、音樂", "words": ["歌曲", "舞曲", "小曲"] },
+        { "gloss": "中國古典韻文的一種，元朝最盛行", "words": ["元曲", "散曲"] },
+        { "gloss": "計算歌曲的單位", "words": ["一曲"] }
+      ]}
+    ],
+    "區": [
+      { "book": "ㄑㄩ", "senses": [
+        { "gloss": "分開、分別", "words": ["區分", "區別", "區隔"] },
+        { "gloss": "某個特定的地方", "words": ["區域", "工業區", "住宅區"] },
+        { "gloss": "行政區劃的單位", "words": ["行政區"] },
+        { "gloss": "小、微小", "words": ["區區"] }
+      ]},
+      { "book": "ㄡ", "senses": [
+        { "gloss": "姓", "words": [] }
+      ]}
+    ]
+  },
+  "practice": [
+    { "type": "word", "char": "曲", "word": "曲線" },
+    { "type": "word", "char": "曲", "word": "散曲" },
+    { "type": "word", "char": "區", "word": "區區" },
+    { "type": "word", "char": "區", "word": "區隔" },
+    { "type": "sentence", "char": "曲", "word": "舞曲", "text": "樂隊演奏的舞曲非常好聽。" },
+    { "type": "sentence", "char": "曲", "word": "委曲求全", "text": "為了大家和好，他選擇委曲求全。" },
+    { "type": "sentence", "char": "區", "word": "區域", "text": "這個區域禁止停車。" },
+    { "type": "sentence", "char": "曲", "word": "歌曲", "text": "她登上舞臺，為大家唱了一首歌曲。" },
+    { "type": "pick", "char": "曲", "word": "彎彎曲曲", "text": "這條山路彎彎曲曲的。" },
+    { "type": "pick", "char": "曲", "word": "曲高和寡", "text": "這首曲子太深奧，有點曲高和寡。" },
+    { "type": "pick", "char": "曲", "word": "曲解", "text": "請不要曲解我的意思。" },
+    { "type": "pick", "char": "區", "word": "時區", "text": "臺灣和日本在不同的時區。" },
+    { "type": "pick", "char": "曲", "word": "曲棍球", "text": "哥哥參加了學校的曲棍球隊。" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "unit": 49,
+  "page": 52,
+  "chars": {
+    "相": [
+      { "book": "ㄒㄧㄤ", "senses": [
+        { "gloss": "互相、彼此", "words": ["互相", "相親相愛"] },
+        { "gloss": "比較", "words": ["相較", "相得益彰"] },
+        { "gloss": "一方對另一方做", "words": ["實不相瞞", "相傳"] }
+      ]},
+      { "book": "ㄒㄧㄤˋ", "senses": [
+        { "gloss": "外表、容貌", "words": ["面相", "相貌"] },
+        { "gloss": "觀察", "words": ["相機而動"] },
+        { "gloss": "輔助", "words": ["吉人天相"] },
+        { "gloss": "古代的官名", "words": ["宰相", "丞相", "出將入相"] }
+      ]}
+    ],
+    "旋": [
+      { "book": "ㄒㄩㄢˊ", "senses": [
+        { "gloss": "回來", "words": ["凱旋"] },
+        { "gloss": "繞著圓圈轉動", "words": ["旋轉", "回旋", "盤旋"] },
+        { "gloss": "不久、很快", "words": ["旋即"] },
+        { "gloss": "依節奏連續演奏的音樂", "words": ["旋律"] }
+      ]},
+      { "book": "ㄒㄩㄢˋ", "senses": [
+        { "gloss": "像螺旋一樣轉動的", "words": ["旋風"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "相", "book": "ㄒㄧㄤˋ", "what": "例詞「相命」", "reason": "算命，不收" },
+    { "char": "旋", "book": "ㄒㄩㄢˋ", "what": "義項「溫酒」與例句", "reason": "和喝酒有關，不收" },
+    { "char": "相", "book": "ㄒㄧㄤ", "what": "例詞「出門相迎」", "reason": "辭典沒有這個詞" },
+    { "char": "旋", "book": "ㄒㄩㄢˋ", "what": "義項「頭髮的漩渦」與例詞「髮旋」", "reason": "辭典沒有這個詞" }
+  ],
+  "practice": [
+    { "type": "word", "char": "相", "word": "丞相" },
+    { "type": "word", "char": "相", "word": "相較" },
+    { "type": "word", "char": "旋", "word": "凱旋" },
+    { "type": "word", "char": "旋", "word": "旋風" },
+    { "type": "pick", "char": "相", "word": "相安無事", "text": "兩隻小狗住在一起，一直相安無事。" },
+    { "type": "pick", "char": "相", "word": "真相大白", "text": "經過調查，事情終於真相大白。" },
+    { "type": "pick", "char": "相", "word": "相傳", "text": "這門手藝在他們家代代相傳。" },
+    { "type": "pick", "char": "旋", "word": "天旋地轉", "text": "坐完旋轉木馬，他覺得天旋地轉。" },
+    { "type": "pick", "char": "相", "word": "實不相瞞", "text": "實不相瞞，我也不會做這道題。" },
+    { "type": "pick", "char": "相", "word": "布衣卿相", "text": "古代有不少布衣卿相的故事。" },
+    { "type": "pick", "char": "旋", "word": "旋風", "text": "一陣旋風把落葉捲上天空。" },
+    { "type": "pick", "char": "旋", "word": "盤旋", "text": "老鷹在天空中盤旋。" }
+  ]
+}

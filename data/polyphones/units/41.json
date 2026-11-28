@@ -1,0 +1,56 @@
+{
+  "unit": 41,
+  "page": 44,
+  "chars": {
+    "結": [
+      { "book": "ㄐㄧㄝˊ", "senses": [
+        { "gloss": "連在一起、結交", "words": ["結合", "結識"] },
+        { "gloss": "完了、結束", "words": ["結束", "結帳"] },
+        { "gloss": "植物長出果實", "words": ["結果"] },
+        { "gloss": "形成", "words": ["結冰"] },
+        { "gloss": "用繩子、線打成的結", "words": ["領結", "死結"] }
+      ]},
+      { "book": "ㄐㄧㄝ", "senses": [
+        { "gloss": "東西堅固或身體強壯", "words": ["結實"] },
+        { "gloss": "說話不流利、口吃", "words": ["結巴", "結結巴巴"] }
+      ]}
+    ],
+    "稽": [
+      { "book": "ㄐㄧ", "senses": [
+        { "gloss": "停留、拖延", "words": ["稽留"] },
+        { "gloss": "查考、核對", "words": ["稽查", "稽核"] },
+        { "gloss": "計較、爭辯", "words": ["反脣相稽"] }
+      ]},
+      { "book": "ㄑㄧˇ", "senses": [
+        { "gloss": "古代跪下叩頭到地的禮節", "words": ["稽首"] }
+      ]}
+    ],
+    "藉": [
+      { "book": "ㄐㄧㄝˋ", "senses": [
+        { "gloss": "依靠", "words": ["憑藉"] },
+        { "gloss": "借用、利用", "words": ["藉口", "藉故", "藉機"] }
+      ]},
+      { "book": "ㄐㄧˊ", "senses": [
+        { "gloss": "雜亂的樣子", "words": ["狼藉"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "結", "book": "ㄐㄧㄝˊ", "what": "例詞「結仇」「結怨」", "reason": "內容負面，改用「結冰」「結凍」" }
+  ],
+  "practice": [
+    { "type": "word", "char": "藉", "word": "藉故" },
+    { "type": "word", "char": "稽", "word": "稽首" },
+    { "type": "word", "char": "結", "word": "結巴" },
+    { "type": "word", "char": "結", "word": "結冰" },
+    { "type": "sentence", "char": "藉", "word": "藉機", "text": "他藉機溜出教室去倒垃圾。" },
+    { "type": "sentence", "char": "結", "word": "結識", "text": "我在夏令營結識了很多新朋友。" },
+    { "type": "sentence", "char": "結", "word": "結結巴巴", "text": "第一次上臺，他緊張得說話結結巴巴。" },
+    { "type": "sentence", "char": "結", "word": "癥結", "text": "找到問題的癥結，才能想出好辦法。" },
+    { "type": "pick", "char": "藉", "word": "杯盤狼藉", "text": "派對結束後，桌上杯盤狼藉。" },
+    { "type": "pick", "char": "稽", "word": "無稽之談", "text": "這種說法根本是無稽之談。" },
+    { "type": "pick", "char": "結", "word": "開花結果", "text": "經過多年努力，他的研究終於開花結果。" },
+    { "type": "pick", "char": "藉", "word": "憑藉", "text": "她憑藉不斷練習，贏得比賽冠軍。" },
+    { "type": "pick", "char": "結", "word": "瞠目結舌", "text": "魔術師的表演讓大家瞠目結舌。" }
+  ]
+}
