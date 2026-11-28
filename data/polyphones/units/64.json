@@ -1,0 +1,60 @@
+{
+  "unit": 64,
+  "page": 67,
+  "chars": {
+    "參": [
+      { "book": "ㄘㄢ", "senses": [
+        { "gloss": "加入", "words": ["參加", "參政"] },
+        { "gloss": "拿相關資料來對照研究", "words": ["參考"] },
+        { "gloss": "拜見", "words": ["參見", "參拜"] },
+        { "gloss": "查驗、比較", "words": ["參酌"] }
+      ]},
+      { "book": "ㄕㄣ", "senses": [
+        { "gloss": "長得像人形的補品", "words": ["人參"] },
+        { "gloss": "二十八星宿之一", "words": ["參商"] }
+      ]},
+      { "book": "ㄘㄣ", "senses": [
+        { "gloss": "不整齊的樣子", "words": ["參差"] }
+      ]},
+      { "book": "ㄙㄢ", "senses": [
+        { "gloss": "數目字「三」的大寫", "words": [] }
+      ]}
+    ],
+    "喪": [
+      { "book": "ㄙㄤ", "senses": [
+        { "gloss": "和死者有關的事", "words": ["喪禮", "居喪"] }
+      ]},
+      { "book": "ㄙㄤˋ", "senses": [
+        { "gloss": "失去", "words": ["喪失", "喪命"] },
+        { "gloss": "失意、提不起勁", "words": ["垂頭喪氣"] }
+      ]}
+    ],
+    "塞": [
+      { "book": "ㄙㄜˋ", "senses": [
+        { "gloss": "阻隔、不通", "words": ["阻塞", "閉塞"] },
+        { "gloss": "推託", "words": ["塞責"] }
+      ]},
+      { "book": "ㄙㄞˋ", "senses": [
+        { "gloss": "邊境上險要的地方", "words": ["邊塞", "塞外", "關塞"] }
+      ]},
+      { "book": "ㄙㄞ", "senses": [
+        { "gloss": "把空隙填滿", "words": ["瓶塞", "塞滿"] },
+        { "gloss": "受阻、不通暢", "words": ["塞車"] }
+      ]}
+    ]
+  },
+  "practice": [
+    { "type": "word", "char": "參", "word": "參加" },
+    { "type": "word", "char": "參", "word": "人參" },
+    { "type": "word", "char": "喪", "word": "喪失" },
+    { "type": "word", "char": "塞", "word": "阻塞" },
+    { "type": "pick", "char": "參", "word": "參與", "text": "她積極參與社區的服務活動。" },
+    { "type": "pick", "char": "參", "word": "參拜", "text": "媽媽每年都會到廟裡參拜。" },
+    { "type": "pick", "char": "喪", "word": "垂頭喪氣", "text": "考試沒考好，他垂頭喪氣地回家。" },
+    { "type": "pick", "char": "塞", "word": "堵塞", "text": "連假期間交通堵塞得很嚴重。" },
+    { "type": "pick", "char": "喪", "word": "喪禮", "text": "在爺爺的喪禮上，大家都很難過。" },
+    { "type": "pick", "char": "塞", "word": "塞責", "text": "做事要負責，不能敷衍塞責。" },
+    { "type": "pick", "char": "參", "word": "參差不齊", "text": "這排樹長得參差不齊。" },
+    { "type": "pick", "char": "喪", "word": "喪失", "text": "遇到挫折也不要喪失信心。" }
+  ]
+}

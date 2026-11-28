@@ -1,0 +1,50 @@
+{
+  "unit": 52,
+  "page": 55,
+  "chars": {
+    "著": [
+      { "book": "ㄓㄨˋ", "senses": [
+        { "gloss": "明顯", "words": ["著名"] },
+        { "gloss": "寫作", "words": ["著書", "著作", "著作等身"] },
+        { "gloss": "寫成的作品", "words": ["名著", "巨著"] }
+      ]},
+      { "book": "ㄓㄨㄛˊ", "senses": [
+        { "gloss": "穿戴", "words": ["穿著", "衣著"] },
+        { "gloss": "動手、用心", "words": ["著手", "著眼"] },
+        { "gloss": "實在、穩重", "words": ["著實", "沉著"] },
+        { "gloss": "接觸、到達", "words": ["著陸", "不著邊際"] },
+        { "gloss": "附上、加上", "words": ["著色", "著墨"] }
+      ]},
+      { "book": "ㄓㄠˊ", "senses": [
+        { "gloss": "燃燒", "words": ["著火"] },
+        { "gloss": "放在動詞後，表示達到目的", "words": ["找著", "睡著"] }
+      ]},
+      { "book": "ㄓㄠ", "senses": [
+        { "gloss": "受到", "words": ["著涼"] },
+        { "gloss": "感到", "words": ["著急", "著慌"] }
+      ]},
+      { "book": "˙ㄓㄜ", "senses": [
+        { "gloss": "表示動作正在進行或持續", "words": ["坐著", "跟著", "貼著"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "著", "book": "ㄓㄨㄛˊ", "what": "例詞「著裝」", "reason": "辭典沒有，改用「穿著」" },
+    { "char": "著", "book": "ㄓㄠˊ", "what": "例詞「撞個正著」", "reason": "辭典沒有這個詞" },
+    { "char": "著", "book": "ㄓㄨˋ", "what": "例詞「顯著」", "reason": "辭典有 ㄓㄨˋ、˙ㄓㄜ 兩種讀法，不收" }
+  ],
+  "practice": [
+    { "type": "word", "char": "著", "word": "著名" },
+    { "type": "word", "char": "著", "word": "穿著" },
+    { "type": "word", "char": "著", "word": "著火" },
+    { "type": "word", "char": "著", "word": "著急" },
+    { "type": "pick", "char": "著", "word": "沉著", "text": "他做事沉著冷靜，十分可靠。" },
+    { "type": "pick", "char": "著", "word": "著實", "text": "他的冒險舉動，著實讓人捏了一把冷汗。" },
+    { "type": "pick", "char": "著", "word": "著手", "text": "她正著手編一本童詩選。" },
+    { "type": "pick", "char": "著", "word": "著涼", "text": "早晚天氣涼，要多加衣服才不會著涼。" },
+    { "type": "pick", "char": "著", "word": "著迷", "text": "這本小說讓人看得著迷。" },
+    { "type": "pick", "char": "著", "word": "巨著", "text": "這部小說是文學巨著。" },
+    { "type": "pick", "char": "著", "word": "衣著", "text": "參加典禮要衣著整潔。" },
+    { "type": "pick", "char": "著", "word": "見微知著", "text": "見微知著，從小地方就能看出大道理。" }
+  ]
+}

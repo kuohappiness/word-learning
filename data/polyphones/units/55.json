@@ -1,0 +1,50 @@
+{
+  "unit": 55,
+  "page": 58,
+  "chars": {
+    "重": [
+      { "book": "ㄓㄨㄥˋ", "senses": [
+        { "gloss": "物體的分量", "words": ["重量"] },
+        { "gloss": "分量大，和「輕」相對", "words": ["沉重"] },
+        { "gloss": "重要的", "words": ["重鎮", "重地"] },
+        { "gloss": "程度深的", "words": ["重病"] },
+        { "gloss": "尊敬", "words": ["尊重", "敬重"] },
+        { "gloss": "特別看重", "words": ["重視", "重文輕武"] }
+      ]},
+      { "book": "ㄔㄨㄥˊ", "senses": [
+        { "gloss": "再一次", "words": ["重來", "重新"] },
+        { "gloss": "相同的", "words": ["重複"] },
+        { "gloss": "層、量詞", "words": ["多重"] }
+      ]}
+    ],
+    "乘": [
+      { "book": "ㄔㄥˊ", "senses": [
+        { "gloss": "搭坐", "words": ["乘車", "乘船"] },
+        { "gloss": "利用機會", "words": ["乘便", "乘機", "乘虛而入"] },
+        { "gloss": "數學的一種算法", "words": ["乘法"] }
+      ]},
+      { "book": "ㄕㄥˋ", "senses": [
+        { "gloss": "古代計算車輛的單位", "words": ["萬乘之國"] },
+        { "gloss": "佛教教派的名稱", "words": ["大乘", "小乘"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "重", "book": "ㄔㄨㄥˊ", "what": "例詞「故地重遊」", "reason": "辭典沒有這個詞" }
+  ],
+  "practice": [
+    { "type": "word", "char": "乘", "word": "乘船" },
+    { "type": "word", "char": "重", "word": "重量" },
+    { "type": "word", "char": "重", "word": "重複" },
+    { "type": "word", "char": "乘", "word": "乘法" },
+    { "type": "pick", "char": "乘", "word": "乘機", "text": "他乘機溜到前面排隊，被老師請回後面。" },
+    { "type": "pick", "char": "重", "word": "重視", "text": "他的意見一定會受到大家重視。" },
+    { "type": "pick", "char": "重", "word": "嚴重", "text": "今年的旱象很嚴重。" },
+    { "type": "pick", "char": "重", "word": "鄭重", "text": "他鄭重地向大家道歉。" },
+    { "type": "pick", "char": "重", "word": "捲土重來", "text": "這次落選了，他說四年後要捲土重來。" },
+    { "type": "pick", "char": "乘", "word": "大乘", "text": "這位法師正在研究大乘佛理。" },
+    { "type": "pick", "char": "重", "word": "德高望重", "text": "這位老教授德高望重。" },
+    { "type": "pick", "char": "乘", "word": "乘虛而入", "text": "守門員一離開，對手就乘虛而入。" },
+    { "type": "pick", "char": "重", "word": "重文輕武", "text": "古代有些朝代重文輕武。" }
+  ]
+}

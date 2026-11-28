@@ -1,0 +1,55 @@
+{
+  "unit": 57,
+  "page": 60,
+  "chars": {
+    "倡": [
+      { "book": "ㄔㄤˋ", "senses": [
+        { "gloss": "帶頭發起、引導", "words": ["倡導", "提倡"] }
+      ]},
+      { "book": "ㄔㄤ", "senses": [
+        { "gloss": "古時候表演歌舞的人", "words": [] }
+      ]}
+    ],
+    "傳": [
+      { "book": "ㄔㄨㄢˊ", "senses": [
+        { "gloss": "把知識技能教給別人", "words": ["薪傳", "傳授"] },
+        { "gloss": "轉交、遞送", "words": ["傳遞", "傳球"] },
+        { "gloss": "散布出去", "words": ["傳播", "流傳", "傳染"] },
+        { "gloss": "叫人來", "words": ["傳喚"] },
+        { "gloss": "把熱、電等導過去", "words": ["傳熱", "傳導"] },
+        { "gloss": "表達出來", "words": ["傳神", "眉目傳情"] }
+      ]},
+      { "book": "ㄓㄨㄢˋ", "senses": [
+        { "gloss": "解釋經書的著作", "words": ["左傳"] },
+        { "gloss": "記錄一個人生平的作品", "words": ["傳記"] }
+      ]}
+    ],
+    "創": [
+      { "book": "ㄔㄨㄤˋ", "senses": [
+        { "gloss": "開始做、建立", "words": ["創造", "開創", "創業"] },
+        { "gloss": "前所未有、獨特的", "words": ["創作", "創意"] }
+      ]},
+      { "book": "ㄔㄨㄤ", "senses": [
+        { "gloss": "傷、傷口", "words": ["創傷", "創痕"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "倡", "book": "ㄔㄤ", "what": "義項「妓女」「狂妄」與例詞「倡女」「倡狂」", "reason": "不適合兒少" },
+    { "char": "傳", "book": "ㄔㄨㄢˊ", "what": "例詞「傳電」", "reason": "辭典沒有這個詞" }
+  ],
+  "practice": [
+    { "type": "word", "char": "傳", "word": "傳染" },
+    { "type": "word", "char": "傳", "word": "傳記" },
+    { "type": "word", "char": "傳", "word": "傳遞" },
+    { "type": "word", "char": "創", "word": "創痕" },
+    { "type": "pick", "char": "倡", "word": "提倡", "text": "學校正在提倡健康運動。" },
+    { "type": "pick", "char": "創", "word": "創業", "text": "創業並不容易，事前要好好計畫。" },
+    { "type": "pick", "char": "傳", "word": "傳播", "text": "他到處傳播這個好消息。" },
+    { "type": "pick", "char": "創", "word": "創造", "text": "運動員努力創造更好的成績。" },
+    { "type": "pick", "char": "創", "word": "創傷", "text": "運動員難免會有一些創傷。" },
+    { "type": "pick", "char": "創", "word": "創意", "text": "這張卡片做得頗富創意。" },
+    { "type": "pick", "char": "傳", "word": "眉目傳情", "text": "演員在戲裡眉目傳情。" },
+    { "type": "pick", "char": "傳", "word": "傳神", "text": "這幅畫把小貓畫得很傳神。" }
+  ]
+}

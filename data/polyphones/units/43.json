@@ -1,0 +1,62 @@
+{
+  "unit": 43,
+  "page": 46,
+  "chars": {
+    "圈": [
+      { "book": "ㄑㄩㄢ", "senses": [
+        { "gloss": "圓形", "words": ["圓圈", "繞圈子"] },
+        { "gloss": "像圓形的東西", "words": ["甜甜圈"] },
+        { "gloss": "畫圓形做記號", "words": ["圈選", "圈點"] },
+        { "gloss": "圍起來", "words": ["圈起來"] },
+        { "gloss": "計算繞行次數的單位", "words": ["一圈"] }
+      ]},
+      { "book": "ㄐㄩㄢˋ", "senses": [
+        { "gloss": "養家畜的柵欄", "words": ["豬圈"] }
+      ]}
+    ],
+    "奇": [
+      { "book": "ㄑㄧˊ", "senses": [
+        { "gloss": "奇怪、不尋常", "words": ["奇怪", "奇蹟"] },
+        { "gloss": "出人意料、難以猜到", "words": ["奇計", "突發奇想"] },
+        { "gloss": "覺得驚訝", "words": ["驚奇", "不足為奇"] }
+      ]},
+      { "book": "ㄐㄧ", "senses": [
+        { "gloss": "單數，和「偶」相對", "words": ["奇數"] }
+      ]}
+    ],
+    "祇": [
+      { "book": "ㄑㄧˊ", "senses": [
+        { "gloss": "地神", "words": ["神祇", "地祇"] }
+      ]},
+      { "book": "ㄓ", "senses": [
+        { "gloss": "只、但、僅僅", "words": [] }
+      ]}
+    ],
+    "祈": [
+      { "book": "ㄑㄧˊ", "senses": [
+        { "gloss": "向神明求福", "words": ["祈禱", "祈福"] },
+        { "gloss": "請求、希望", "words": ["祈求"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "祇", "book": "ㄓˇ", "what": "讀音 ㄓˇ 與例詞「祇是」", "reason": "書上讀 ㄓˇ，辭典讀 ㄓ，以辭典為主，讀音改為 ㄓ；「祇是」使用者決定刪除，「祇得」辭典沒有，不收" },
+    { "char": "圈", "book": "ㄑㄩㄢ", "what": "義項「某個範圍、團體」與例詞「演藝圈」「鐵圈」「圈改」「羊圈」", "reason": "辭典沒有這些詞" },
+    { "char": "奇", "book": "ㄑㄧˊ", "what": "例詞「槍法奇準」", "reason": "和武器有關，不收" }
+  ],
+  "practice": [
+    { "type": "word", "char": "圈", "word": "花圈" },
+    { "type": "word", "char": "奇", "word": "奇蹟" },
+    { "type": "word", "char": "祇", "word": "神祇" },
+    { "type": "word", "char": "祈", "word": "祈求" },
+    { "type": "sentence", "char": "奇", "word": "奇數", "text": "一、三、五、七、九都是奇數。" },
+    { "type": "sentence", "char": "祈", "word": "祈雨", "text": "古時候遇到大旱，人們會舉行祈雨儀式。" },
+    { "type": "sentence", "char": "圈", "word": "一圈", "text": "我們繞著操場跑了一圈。" },
+    { "type": "sentence", "char": "圈", "word": "豬圈", "text": "農場的豬圈打掃得很乾淨。" },
+    { "type": "sentence", "char": "奇", "word": "奇貨可居", "text": "他把稀有的郵票當成奇貨可居，捨不得賣。" },
+    { "type": "pick", "char": "圈", "word": "圓圈", "text": "老師在黑板上畫了一個大圓圈。" },
+    { "type": "pick", "char": "祇", "word": "地祇", "text": "古人祭拜天上的神和地上的地祇。" },
+    { "type": "pick", "char": "奇", "word": "突發奇想", "text": "弟弟突發奇想，用紙箱做了一臺機器人。" },
+    { "type": "sentence", "char": "祈", "word": "祈福", "text": "新年時，大家到廟裡祈福。" }
+  ]
+}

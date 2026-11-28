@@ -1,0 +1,58 @@
+{
+  "unit": 42,
+  "page": 45,
+  "chars": {
+    "切": [
+      { "book": "ㄑㄧㄝ", "senses": [
+        { "gloss": "用刀把東西分成幾塊", "words": ["切菜", "切水果"] },
+        { "gloss": "數學名詞", "words": ["切線"] }
+      ]},
+      { "book": "ㄑㄧㄝˋ", "senses": [
+        { "gloss": "貼近、符合", "words": ["切身", "貼切"] },
+        { "gloss": "急迫、殷切", "words": ["心切"] },
+        { "gloss": "一定、務必", "words": ["切記", "切忌"] },
+        { "gloss": "實在、確實", "words": ["確切"] },
+        { "gloss": "全部", "words": ["一切"] }
+      ]}
+    ],
+    "契": [
+      { "book": "ㄑㄧˋ", "senses": [
+        { "gloss": "意思相合、投合", "words": ["相契", "契合"] },
+        { "gloss": "雙方約定的文書", "words": ["契約", "地契"] },
+        { "gloss": "古代刻在木頭上的文字", "words": ["書契"] }
+      ]},
+      { "book": "ㄒㄧㄝˋ", "senses": [
+        { "gloss": "人名，相傳是商朝的始祖", "words": [] }
+      ]}
+    ],
+    "翹": [
+      { "book": "ㄑㄧㄠˊ", "senses": [
+        { "gloss": "抬起、抬高", "words": ["翹首", "翹望"] },
+        { "gloss": "特別出色的", "words": ["翹楚"] }
+      ]},
+      { "book": "ㄑㄧㄠˋ", "senses": [
+        { "gloss": "一端向上抬起", "words": ["翹起來"] },
+        { "gloss": "一種遊戲器材", "words": ["翹翹板"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "切", "book": "ㄑㄧㄝ", "what": "例詞「切點」", "reason": "書上讀 ㄑㄧㄝ，辭典讀 ㄑㄧㄝˋ，使用者決定刪除" },
+    { "char": "翹", "book": "ㄑㄧㄠˋ", "what": "義項「逃離」與例詞「翹家、翹課、翹班」", "reason": "內容負面，不收" }
+  ],
+  "practice": [
+    { "type": "word", "char": "切", "word": "切菜" },
+    { "type": "word", "char": "翹", "word": "翹首" },
+    { "type": "word", "char": "切", "word": "切記" },
+    { "type": "word", "char": "契", "word": "書契" },
+    { "type": "sentence", "char": "契", "word": "契約", "text": "租房子要先簽好契約。" },
+    { "type": "sentence", "char": "切", "word": "一切", "text": "他把一切準備好，才安心出門。" },
+    { "type": "sentence", "char": "翹", "word": "翹起來", "text": "小狗開心得把尾巴翹起來。" },
+    { "type": "sentence", "char": "切", "word": "切水果", "text": "切水果的時候要小心，別割到手。" },
+    { "type": "pick", "char": "翹", "word": "翹望", "text": "大家翹望著遠方，等待船隻回港。" },
+    { "type": "pick", "char": "切", "word": "悲喜交切", "text": "聽到消息，他心裡悲喜交切。" },
+    { "type": "pick", "char": "翹", "word": "翹翹板", "text": "公園裡的翹翹板一上一下。" },
+    { "type": "pick", "char": "契", "word": "地契", "text": "爺爺把老房子的地契收在抽屜裡。" },
+    { "type": "pick", "char": "翹", "word": "翹楚", "text": "她是游泳界的翹楚。" }
+  ]
+}

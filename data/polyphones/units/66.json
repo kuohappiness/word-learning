@@ -1,0 +1,47 @@
+{
+  "unit": 66,
+  "page": 69,
+  "chars": {
+    "飲": [
+      { "book": "ㄧㄣˇ", "senses": [
+        { "gloss": "喝", "words": ["飲水"] },
+        { "gloss": "可以喝的東西", "words": ["飲料", "冷飲"] },
+        { "gloss": "把情緒忍在心裡", "words": ["飲恨", "飲泣"] }
+      ]},
+      { "book": "ㄧㄣˋ", "senses": [
+        { "gloss": "讓牛、馬喝水", "words": ["飲馬"] }
+      ]}
+    ],
+    "養": [
+      { "book": "ㄧㄤˇ", "senses": [
+        { "gloss": "照顧、撫育", "words": ["養育", "撫養"] },
+        { "gloss": "培植", "words": ["培養"] },
+        { "gloss": "教導", "words": ["教養"] },
+        { "gloss": "對生長、健康有益的", "words": ["養分"] },
+        { "gloss": "經過認領而撫養的", "words": ["養子", "養女"] },
+        { "gloss": "維修", "words": ["養路"] },
+        { "gloss": "陶冶", "words": ["涵養", "修身養性"] },
+        { "gloss": "休息調理身體", "words": ["養病"] }
+      ]},
+      { "book": "ㄧㄤˋ", "senses": [
+        { "gloss": "侍奉長輩", "words": ["奉養"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "飲", "book": "ㄧㄣˇ", "what": "義項「喝酒」與例詞「飲酒、小飲、痛飲、對飲、茹毛飲血」", "reason": "和喝酒有關或內容不適合兒少，不收" },
+    { "char": "飲", "book": "ㄧㄣˇ", "what": "例詞「飲品」", "reason": "辭典沒有這個詞" }
+  ],
+  "practice": [
+    { "type": "word", "char": "飲", "word": "飲料" },
+    { "type": "word", "char": "養", "word": "養育" },
+    { "type": "word", "char": "飲", "word": "飲水" },
+    { "type": "word", "char": "養", "word": "奉養" },
+    { "type": "odd", "char": "飲", "words": ["飲水", "飲料", "飲馬", "冷飲"] },
+    { "type": "odd", "char": "養", "words": ["撫養", "養分", "涵養", "奉養"] },
+    { "type": "pick", "char": "飲", "word": "飲恨", "text": "球隊在最後一秒飲恨落敗。" },
+    { "type": "pick", "char": "養", "word": "養尊處優", "text": "他從小養尊處優，不太會做家事。" },
+    { "type": "pick", "char": "養", "word": "養病", "text": "爺爺住院養病，我們常去探望。" },
+    { "type": "pick", "char": "養", "word": "奉養", "text": "子女長大後要好好奉養父母。" }
+  ]
+}

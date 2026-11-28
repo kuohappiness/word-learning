@@ -1,0 +1,46 @@
+{
+  "unit": 48,
+  "page": 51,
+  "chars": {
+    "行": [
+      { "book": "ㄒㄧㄥˊ", "senses": [
+        { "gloss": "走路", "words": ["步行", "直行"] },
+        { "gloss": "駕駛", "words": ["行車", "行駛"] },
+        { "gloss": "做、從事", "words": ["舉行", "行醫", "行善"] },
+        { "gloss": "可以", "words": ["行不行"] },
+        { "gloss": "流傳、通行", "words": ["流行", "風行一時"] },
+        { "gloss": "能幹", "words": ["你真行"] },
+        { "gloss": "動作", "words": ["行為", "行動"] },
+        { "gloss": "和出門有關的", "words": ["行李"] },
+        { "gloss": "書法的字體", "words": ["行草", "行楷"] }
+      ]},
+      { "book": "ㄒㄧㄥˋ", "senses": [
+        { "gloss": "品德、行為表現", "words": ["品行", "德行"] }
+      ]},
+      { "book": "ㄏㄤˊ", "senses": [
+        { "gloss": "兄弟姊妹的排序", "words": ["排行"] },
+        { "gloss": "做生意的地方", "words": ["銀行", "商行"] },
+        { "gloss": "排成的直列或橫列", "words": ["行列", "字裡行間"] },
+        { "gloss": "職業", "words": ["各行各業", "三百六十行"] },
+        { "gloss": "很熟練的", "words": ["內行"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "行", "book": "ㄒㄧㄥˊ", "what": "例詞「行將就木」", "reason": "和死亡有關，不收" }
+  ],
+  "practice": [
+    { "type": "word", "char": "行", "word": "流行" },
+    { "type": "word", "char": "行", "word": "德行" },
+    { "type": "word", "char": "行", "word": "商行" },
+    { "type": "word", "char": "行", "word": "行醫" },
+    { "type": "pick", "char": "行", "word": "行李", "text": "出國旅行，行李不要帶太多。" },
+    { "type": "pick", "char": "行", "word": "一目十行", "text": "哥哥讀書可以一目十行。" },
+    { "type": "pick", "char": "行", "word": "三思而行", "text": "凡事三思而行，才能少犯錯。" },
+    { "type": "pick", "char": "行", "word": "字裡行間", "text": "字裡行間都看得出他的用心。" },
+    { "type": "pick", "char": "行", "word": "謹言慎行", "text": "在公共場所要謹言慎行。" },
+    { "type": "pick", "char": "行", "word": "行雲流水", "text": "她的書法寫得像行雲流水。" },
+    { "type": "pick", "char": "行", "word": "排行", "text": "我在家裡排行老三。" },
+    { "type": "pick", "char": "行", "word": "品行", "text": "老師稱讚他品行端正。" }
+  ]
+}

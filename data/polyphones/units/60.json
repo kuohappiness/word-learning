@@ -1,0 +1,59 @@
+{
+  "unit": 60,
+  "page": 63,
+  "chars": {
+    "數": [
+      { "book": "ㄕㄨˋ", "senses": [
+        { "gloss": "表示數量的詞或符號", "words": ["整數", "數字", "數目"] },
+        { "gloss": "命運", "words": ["氣數"] }
+      ]},
+      { "book": "ㄕㄨˇ", "senses": [
+        { "gloss": "一個一個地算", "words": ["數不清", "不可勝數"] },
+        { "gloss": "列舉過錯責備人", "words": ["數落"] },
+        { "gloss": "最突出、算得上", "words": ["數一數二"] }
+      ]},
+      { "book": "ㄕㄨㄛˋ", "senses": [
+        { "gloss": "屢次、多次", "words": ["數見不鮮"] }
+      ]}
+    ],
+    "什": [
+      { "book": "ㄕˊ", "senses": [
+        { "gloss": "數目，同「十」", "words": ["什佰"] },
+        { "gloss": "多種多樣的", "words": ["什錦"] }
+      ]},
+      { "book": "ㄕㄣˊ", "senses": [
+        { "gloss": "什麼", "words": ["什麼"] }
+      ]}
+    ],
+    "甚": [
+      { "book": "ㄕㄣˋ", "senses": [
+        { "gloss": "過分", "words": ["欺人太甚"] },
+        { "gloss": "很、非常", "words": ["甚好", "甚多"] },
+        { "gloss": "更進一步", "words": ["甚至"] }
+      ]},
+      { "book": "ㄕㄣˊ", "senses": [
+        { "gloss": "疑問詞，同「什麼」", "words": ["甚麼"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "數", "book": "ㄕㄨˋ", "what": "例詞「劫數」", "reason": "內容消極，不收" },
+    { "char": "數", "book": "ㄕㄨˋ", "what": "例詞「數年」「數種」", "reason": "辭典沒有這些詞" },
+    { "char": "數", "book": "ㄕㄨˇ", "what": "例詞「數鈔票」", "reason": "辭典沒有，改用「數不清」" },
+    { "char": "什", "book": "ㄕˊ", "what": "例詞「什錦麵」", "reason": "辭典沒有，改用「什錦」" }
+  ],
+  "practice": [
+    { "type": "word", "char": "什", "word": "什錦" },
+    { "type": "word", "char": "數", "word": "整數" },
+    { "type": "word", "char": "甚", "word": "甚至" },
+    { "type": "word", "char": "數", "word": "數字" },
+    { "type": "pick", "char": "數", "word": "數一數二", "text": "她的英文在班上數一數二。" },
+    { "type": "pick", "char": "甚", "word": "欺人太甚", "text": "他這種態度簡直是欺人太甚。" },
+    { "type": "pick", "char": "甚", "word": "甚至", "text": "我不但沒做過，甚至連聽都沒聽過。" },
+    { "type": "pick", "char": "什", "word": "什麼", "text": "你今天晚上到底在做什麼？" },
+    { "type": "pick", "char": "什", "word": "什錦", "text": "媽媽做了一盤什錦炒飯。" },
+    { "type": "pick", "char": "數", "word": "數落", "text": "媽媽數落他房間太亂。" },
+    { "type": "pick", "char": "數", "word": "不可勝數", "text": "夜空中的星星不可勝數。" },
+    { "type": "pick", "char": "數", "word": "數見不鮮", "text": "這種事情數見不鮮，不必大驚小怪。" }
+  ]
+}

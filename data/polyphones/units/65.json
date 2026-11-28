@@ -1,0 +1,52 @@
+{
+  "unit": 65,
+  "page": 68,
+  "chars": {
+    "掃": [
+      { "book": "ㄙㄠˇ", "senses": [
+        { "gloss": "清除灰塵垃圾", "words": ["掃地"] },
+        { "gloss": "消除", "words": ["掃除"] },
+        { "gloss": "輕輕塗抹", "words": ["淡掃蛾眉"] }
+      ]},
+      { "book": "ㄙㄠˋ", "senses": [
+        { "gloss": "掃地的用具", "words": ["掃帚", "掃把"] }
+      ]}
+    ],
+    "散": [
+      { "book": "ㄙㄢˇ", "senses": [
+        { "gloss": "藥粉", "words": ["胃散"] },
+        { "gloss": "鬆散、不受約束", "words": ["散漫", "散沙"] },
+        { "gloss": "零碎的", "words": ["散工"] }
+      ]},
+      { "book": "ㄙㄢˋ", "senses": [
+        { "gloss": "分開，和「聚」相反", "words": ["散會"] },
+        { "gloss": "分布出去", "words": ["散發", "散播"] },
+        { "gloss": "排遣、解除", "words": ["散心"] }
+      ]}
+    ],
+    "雨": [
+      { "book": "ㄩˇ", "senses": [
+        { "gloss": "空中的水蒸氣遇冷，凝結成水滴落下來", "words": ["下雨", "雨水"] },
+        { "gloss": "比喻老朋友", "words": ["舊雨新知"] },
+        { "gloss": "節氣名", "words": ["雨水", "穀雨"] }
+      ]},
+      { "book": "ㄩˋ", "senses": [
+        { "gloss": "降下", "words": ["雨雪"] }
+      ]}
+    ]
+  },
+  "practice": [
+    { "type": "word", "char": "散", "word": "胃散" },
+    { "type": "word", "char": "散", "word": "散發" },
+    { "type": "word", "char": "掃", "word": "掃把" },
+    { "type": "word", "char": "散", "word": "散心" },
+    { "type": "pick", "char": "散", "word": "散漫", "text": "用散漫的態度做事，很難有大成就。" },
+    { "type": "pick", "char": "散", "word": "散播", "text": "散播謠言是不好的行為。" },
+    { "type": "pick", "char": "雨", "word": "風雨交加", "text": "颱風來了，外面風雨交加。" },
+    { "type": "pick", "char": "掃", "word": "掃把", "text": "她用掃把把地板掃乾淨。" },
+    { "type": "pick", "char": "雨", "word": "雨後春筍", "text": "這幾年，路邊的咖啡店如雨後春筍般一家家開張。" },
+    { "type": "pick", "char": "散", "word": "一盤散沙", "text": "團隊不合作，就會像一盤散沙。" },
+    { "type": "pick", "char": "雨", "word": "舊雨新知", "text": "生日派對上，舊雨新知都來了。" },
+    { "type": "pick", "char": "掃", "word": "掃帚", "text": "門後放著一支掃帚。" }
+  ]
+}

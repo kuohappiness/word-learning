@@ -1,0 +1,50 @@
+{
+  "unit": 46,
+  "page": 49,
+  "chars": {
+    "親": [
+      { "book": "ㄑㄧㄣ", "senses": [
+        { "gloss": "父母", "words": ["父親", "母親", "雙親"] },
+        { "gloss": "有血緣關係的人", "words": ["親人"] },
+        { "gloss": "自己的、自己去做", "words": ["親口", "親自", "親手"] },
+        { "gloss": "接近、感情好", "words": ["親近", "親和力"] }
+      ]},
+      { "book": "ㄑㄧㄥˋ", "senses": [
+        { "gloss": "夫妻雙方的父母互相稱呼", "words": ["親家", "親家公", "親家母"] }
+      ]}
+    ],
+    "齊": [
+      { "book": "ㄑㄧˊ", "senses": [
+        { "gloss": "平整、一致", "words": ["整齊", "齊一"] },
+        { "gloss": "一起、同時", "words": ["齊唱", "百花齊放", "並駕齊驅"] },
+        { "gloss": "完整、具備", "words": ["齊備", "齊全"] }
+      ]},
+      { "book": "ㄗ", "senses": [
+        { "gloss": "古代喪服的一種", "words": ["齊衰"] }
+      ]}
+    ],
+    "期": [
+      { "book": "ㄑㄧˊ", "senses": [
+        { "gloss": "時間、約定的時間", "words": ["日期", "過期", "到期"] },
+        { "gloss": "盼望", "words": ["期盼", "期待", "期勉"] }
+      ]},
+      { "book": "ㄐㄧ", "senses": [
+        { "gloss": "滿一年", "words": ["期年"] }
+      ]}
+    ]
+  },
+  "practice": [
+    { "type": "word", "char": "親", "word": "親自" },
+    { "type": "word", "char": "期", "word": "日期" },
+    { "type": "word", "char": "親", "word": "親家" },
+    { "type": "word", "char": "齊", "word": "整齊" },
+    { "type": "sentence", "char": "親", "word": "親手", "text": "這棵楊桃樹是爸爸親手種的。" },
+    { "type": "sentence", "char": "親", "word": "親家", "text": "兩家的孩子結婚後，兩家人成了親家。" },
+    { "type": "sentence", "char": "齊", "word": "整整齊齊", "text": "他把書桌上的文具擺得整整齊齊。" },
+    { "type": "sentence", "char": "期", "word": "到期", "text": "圖書館的書下週就到期了。" },
+    { "type": "pick", "char": "期", "word": "期盼", "text": "大家期盼這個週末天氣晴朗。" },
+    { "type": "pick", "char": "齊", "word": "參差不齊", "text": "花圃裡的小草長得參差不齊。" },
+    { "type": "pick", "char": "親", "word": "親家母", "text": "媽媽和親家母一起喝茶聊天。" },
+    { "type": "pick", "char": "親", "word": "親近", "text": "小狗很喜歡親近人。" }
+  ]
+}

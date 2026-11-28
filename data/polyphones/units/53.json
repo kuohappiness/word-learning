@@ -1,0 +1,50 @@
+{
+  "unit": 53,
+  "page": 56,
+  "chars": {
+    "質": [
+      { "book": "ㄓˊ", "senses": [
+        { "gloss": "事物的根本、特性", "words": ["質地", "品質"] },
+        { "gloss": "人的天性", "words": ["氣質", "資質"] },
+        { "gloss": "樸實", "words": ["質樸"] },
+        { "gloss": "責問、提出疑問", "words": ["質問", "質疑"] }
+      ]},
+      { "book": "ㄓˋ", "senses": [
+        { "gloss": "用來抵押的人或物", "words": ["人質"] }
+      ]}
+    ],
+    "輾": [
+      { "book": "ㄓㄢˇ", "senses": [
+        { "gloss": "翻來覆去，或經過好幾手、不直接", "words": ["輾轉"] }
+      ]},
+      { "book": "ㄋㄧㄢˇ", "senses": [
+        { "gloss": "用輪子壓碎東西，同「碾」", "words": [] }
+      ]}
+    ],
+    "轉": [
+      { "book": "ㄓㄨㄢˇ", "senses": [
+        { "gloss": "改變、變換", "words": ["轉學", "轉敗為勝"] },
+        { "gloss": "改變方向", "words": ["轉彎", "轉向"] },
+        { "gloss": "間接傳送", "words": ["轉達", "轉交"] },
+        { "gloss": "委婉", "words": ["宛轉"] }
+      ]},
+      { "book": "ㄓㄨㄢˋ", "senses": [
+        { "gloss": "繞著一個中心旋轉", "words": ["轉圈", "公轉", "自轉"] },
+        { "gloss": "迷失方向", "words": ["暈頭轉向"] }
+      ]}
+    ]
+  },
+  "practice": [
+    { "type": "word", "char": "質", "word": "氣質" },
+    { "type": "word", "char": "轉", "word": "自轉" },
+    { "type": "word", "char": "質", "word": "質疑" },
+    { "type": "word", "char": "輾", "word": "輾轉" },
+    { "type": "pick", "char": "質", "word": "文質彬彬", "text": "別看他文質彬彬的，打起球來很拚。" },
+    { "type": "pick", "char": "質", "word": "質地", "text": "這塊布料的質地柔軟又細緻。" },
+    { "type": "pick", "char": "輾", "word": "輾轉", "text": "這個消息是輾轉從朋友那裡聽來的。" },
+    { "type": "pick", "char": "轉", "word": "轉學", "text": "他因為搬家，所以要轉學。" },
+    { "type": "pick", "char": "轉", "word": "目不轉睛", "text": "小朋友目不轉睛地看著魔術表演。" },
+    { "type": "pick", "char": "轉", "word": "暈頭轉向", "text": "題目太多，把我弄得暈頭轉向。" },
+    { "type": "pick", "char": "轉", "word": "轉圈", "text": "小狗開心得一直轉圈。" }
+  ]
+}
