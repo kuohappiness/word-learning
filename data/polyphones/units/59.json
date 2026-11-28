@@ -1,0 +1,56 @@
+{
+  "unit": 59,
+  "page": 62,
+  "chars": {
+    "扇": [
+      { "book": "ㄕㄢˋ", "senses": [
+        { "gloss": "搖動生風的用具", "words": ["電扇", "風扇", "扇子"] },
+        { "gloss": "計算門窗等片狀物的單位", "words": ["兩扇"] }
+      ]},
+      { "book": "ㄕㄢ", "senses": [
+        { "gloss": "搖動扇子生風", "words": [] },
+        { "gloss": "從旁鼓動", "words": ["扇動"] }
+      ]}
+    ],
+    "率": [
+      { "book": "ㄕㄨㄞˋ", "senses": [
+        { "gloss": "帶領", "words": ["率領"] },
+        { "gloss": "輕忽、不細心", "words": ["輕率", "草率"] },
+        { "gloss": "直爽坦白", "words": ["率性", "直率", "率真"] },
+        { "gloss": "大概、大約", "words": ["率皆如此"] },
+        { "gloss": "榜樣", "words": ["表率"] }
+      ]},
+      { "book": "ㄌㄩˋ", "senses": [
+        { "gloss": "一定的標準或比例", "words": ["效率", "百分率", "利率"] }
+      ]}
+    ],
+    "屬": [
+      { "book": "ㄕㄨˇ", "senses": [
+        { "gloss": "有血緣關係的人", "words": ["親屬"] },
+        { "gloss": "類別", "words": ["金屬"] },
+        { "gloss": "歸某一方所有", "words": ["直屬", "歸屬", "屬下"] }
+      ]},
+      { "book": "ㄓㄨˇ", "senses": [
+        { "gloss": "連接", "words": ["相屬"] },
+        { "gloss": "託付，同「囑」", "words": ["屬託"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "扇", "book": "ㄕㄢ", "what": "例詞「扇風」", "reason": "辭典沒有這個詞" }
+  ],
+  "practice": [
+    { "type": "word", "char": "扇", "word": "電扇" },
+    { "type": "word", "char": "率", "word": "率真" },
+    { "type": "word", "char": "屬", "word": "直屬" },
+    { "type": "word", "char": "屬", "word": "屬託" },
+    { "type": "pick", "char": "屬", "word": "屬下", "text": "經理請屬下幫忙保管一份重要文件。" },
+    { "type": "pick", "char": "率", "word": "表率", "text": "他孝順父母，可以作為大家的表率。" },
+    { "type": "pick", "char": "扇", "word": "扇子", "text": "天氣好熱，奶奶拿著扇子乘涼。" },
+    { "type": "pick", "char": "率", "word": "利率", "text": "銀行調降了存款利率。" },
+    { "type": "pick", "char": "屬", "word": "金屬", "text": "金和銀都是稀有金屬。" },
+    { "type": "pick", "char": "率", "word": "效率", "text": "做事要講究效率。" },
+    { "type": "pick", "char": "率", "word": "草率", "text": "這麼重要的事，不能草率決定。" },
+    { "type": "pick", "char": "率", "word": "率領", "text": "隊長率領大家走上山頂。" }
+  ]
+}

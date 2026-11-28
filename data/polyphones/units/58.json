@@ -1,0 +1,56 @@
+{
+  "unit": 58,
+  "page": 61,
+  "chars": {
+    "匙": [
+      { "book": "ㄔˊ", "senses": [
+        { "gloss": "舀湯用的小勺子", "words": ["湯匙"] },
+        { "gloss": "像湯匙一樣的小器具", "words": ["茶匙"] }
+      ]},
+      { "book": "˙ㄕ", "senses": [
+        { "gloss": "開鎖的器具", "words": ["鑰匙"] }
+      ]}
+    ],
+    "吃": [
+      { "book": "ㄔ", "senses": [
+        { "gloss": "把食物咬碎吞下", "words": ["吃飯", "吃藥"] },
+        { "gloss": "承受、遭受", "words": ["吃驚", "吃虧", "吃苦"] },
+        { "gloss": "支持、負擔", "words": ["吃重", "吃不消"] },
+        { "gloss": "接受", "words": ["吃軟不吃硬"] }
+      ]},
+      { "book": "ㄐㄧˊ", "senses": [
+        { "gloss": "說話不流暢，會結巴", "words": ["口吃"] }
+      ]}
+    ],
+    "朝": [
+      { "book": "ㄔㄠˊ", "senses": [
+        { "gloss": "君王處理政事的地方", "words": ["朝廷"] },
+        { "gloss": "一個王朝統治的時期", "words": ["朝代", "唐朝"] },
+        { "gloss": "向、對著", "words": ["朝向"] },
+        { "gloss": "拜見", "words": ["朝見", "朝拜"] }
+      ]},
+      { "book": "ㄓㄠ", "senses": [
+        { "gloss": "早晨", "words": ["朝夕", "朝令夕改"] },
+        { "gloss": "有活力的", "words": ["朝氣蓬勃"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "匙", "book": "ㄔˊ", "what": "例詞「藥匙」", "reason": "辭典沒有這個詞" },
+    { "char": "朝", "book": "ㄔㄠˊ", "what": "例詞「坐北朝南」", "reason": "辭典沒有，改用「朝向」" }
+  ],
+  "practice": [
+    { "type": "word", "char": "朝", "word": "上朝" },
+    { "type": "word", "char": "吃", "word": "吃素" },
+    { "type": "word", "char": "朝", "word": "朝夕" },
+    { "type": "word", "char": "吃", "word": "吃藥" },
+    { "type": "pick", "char": "匙", "word": "茶匙", "text": "每餐飯後給她吃一茶匙的藥。" },
+    { "type": "pick", "char": "吃", "word": "口吃", "text": "他一緊張就會口吃。" },
+    { "type": "pick", "char": "朝", "word": "唐朝", "text": "唐朝是詩歌非常興盛的朝代。" },
+    { "type": "pick", "char": "朝", "word": "朝向", "text": "這棟房子朝向大海，風景很好。" },
+    { "type": "pick", "char": "匙", "word": "公筷母匙", "text": "吃飯時使用公筷母匙比較衛生。" },
+    { "type": "pick", "char": "朝", "word": "朝拜", "text": "每年都有很多人來這裡朝拜。" },
+    { "type": "pick", "char": "朝", "word": "朝令夕改", "text": "規定朝令夕改，大家會無所適從。" },
+    { "type": "pick", "char": "朝", "word": "朝氣蓬勃", "text": "早上的操場上，同學們朝氣蓬勃。" }
+  ]
+}

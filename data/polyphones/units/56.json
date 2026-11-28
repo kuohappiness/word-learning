@@ -1,0 +1,55 @@
+{
+  "unit": 56,
+  "page": 59,
+  "chars": {
+    "漲": [
+      { "book": "ㄓㄤˋ", "senses": [
+        { "gloss": "體積變大", "words": ["漲大"] },
+        { "gloss": "臉部充血", "words": ["漲紅"] }
+      ]},
+      { "book": "ㄓㄤˇ", "senses": [
+        { "gloss": "水位升高", "words": ["漲潮"] },
+        { "gloss": "價錢上升", "words": ["漲價", "飛漲"] }
+      ]}
+    ],
+    "查": [
+      { "book": "ㄔㄚˊ", "senses": [
+        { "gloss": "檢查、調查", "words": ["檢查", "調查"] },
+        { "gloss": "翻閱尋找", "words": ["查字典"] }
+      ]},
+      { "book": "ㄓㄚ", "senses": [
+        { "gloss": "姓", "words": [] }
+      ]}
+    ],
+    "差": [
+      { "book": "ㄔㄚ", "senses": [
+        { "gloss": "不同、不一樣", "words": ["差別", "差異"] },
+        { "gloss": "錯誤、缺失", "words": ["誤差", "差錯", "陰錯陽差"] },
+        { "gloss": "還算可以", "words": ["差強人意"] },
+        { "gloss": "兩數相減的結果", "words": ["差數"] }
+      ]},
+      { "book": "ㄔㄞ", "senses": [
+        { "gloss": "派遣", "words": ["差遣", "差使", "出差"] },
+        { "gloss": "被派去做事的人", "words": ["郵差"] }
+      ]},
+      { "book": "ㄘ", "senses": [
+        { "gloss": "不整齊", "words": ["參差"] }
+      ]}
+    ]
+  },
+  "practice": [
+    { "type": "word", "char": "差", "word": "誤差" },
+    { "type": "word", "char": "查", "word": "查字典" },
+    { "type": "word", "char": "差", "word": "差遣" },
+    { "type": "word", "char": "漲", "word": "漲潮" },
+    { "type": "pick", "char": "漲", "word": "漲潮", "text": "漲潮的時候不要到海邊玩水。" },
+    { "type": "pick", "char": "差", "word": "出差", "text": "爸爸到南部出差一個星期。" },
+    { "type": "pick", "char": "漲", "word": "飛漲", "text": "颱風過後，菜價飛漲。" },
+    { "type": "pick", "char": "差", "word": "參差", "text": "這些花長得參差不齊。" },
+    { "type": "pick", "char": "查", "word": "調查", "text": "警察正在仔細調查這件事。" },
+    { "type": "pick", "char": "漲", "word": "漲紅", "text": "他緊張得漲紅了臉。" },
+    { "type": "pick", "char": "差", "word": "差錯", "text": "做實驗時要小心，不能出差錯。" },
+    { "type": "pick", "char": "差", "word": "差使", "text": "小時候我常被媽媽差使去買醬油。" },
+    { "type": "pick", "char": "差", "word": "陰錯陽差", "text": "陰錯陽差之下，我們搭上了同一班車。" }
+  ]
+}
