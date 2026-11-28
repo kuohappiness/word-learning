@@ -63,6 +63,7 @@ function defaults() {
     settings: { age: null, zhuyin: true, invite: '', apiKey: '', device: uuid() },
     words: {},
     stickers: {},
+    poly: {},
   };
 }
 
@@ -75,6 +76,7 @@ export function load() {
         settings: { ...base.settings, ...(raw.settings || {}) },
         words: raw.words || {},
         stickers: raw.stickers || {},
+        poly: raw.poly || {},
       };
     }
   } catch { /* 資料壞掉就從頭開始 */ }
@@ -108,6 +110,19 @@ export function recordWrong(state, word) {
   w.graduated = false;
   w.due = addDays(today(), 1);
   return w;
+}
+
+// 多音字練習答錯：進錯題本，並記下考的是哪個字、正確讀音，複習時用同樣的題型再考
+export function recordPolyWrong(state, word, char, answer) {
+  const w = recordWrong(state, word);
+  w.poly = { char, answer };
+  return w;
+}
+
+// 多音字練習每一組最近一次的成績
+export function setPolyScore(state, unit, ok, n) {
+  if (!state.poly) state.poly = {};
+  state.poly[unit] = { ok, n, date: today() };
 }
 
 // 小測驗答對：算學會。回傳是不是第一次學會
