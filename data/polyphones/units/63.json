@@ -1,0 +1,62 @@
+{
+  "unit": 63,
+  "page": 66,
+  "chars": {
+    "縱": [
+      { "book": "ㄗㄨㄥˋ", "senses": [
+        { "gloss": "放任、不加約束", "words": ["放縱", "縱容"] },
+        { "gloss": "身體往上跳", "words": ["縱身"] },
+        { "gloss": "即使", "words": ["縱使", "縱然"] }
+      ]},
+      { "book": "ㄗㄨㄥ", "senses": [
+        { "gloss": "南北方向的、直的", "words": ["縱橫交錯", "縱貫", "縱剖面"] }
+      ]}
+    ],
+    "燥": [
+      { "book": "ㄗㄠˋ", "senses": [
+        { "gloss": "缺少水分", "words": ["乾燥", "天乾物燥"] }
+      ]},
+      { "book": "ㄙㄠˋ", "senses": [
+        { "gloss": "切得很碎的肉", "words": ["肉燥"] }
+      ]}
+    ],
+    "曾": [
+      { "book": "ㄗㄥ", "senses": [
+        { "gloss": "隔兩代的親屬", "words": ["曾祖", "曾孫"] }
+      ]},
+      { "book": "ㄘㄥˊ", "senses": [
+        { "gloss": "已經、經歷過", "words": ["曾經", "似曾相識"] }
+      ]}
+    ],
+    "卒": [
+      { "book": "ㄗㄨˊ", "senses": [
+        { "gloss": "士兵", "words": ["士卒", "卒子"] },
+        { "gloss": "供人差遣做事的人", "words": ["販夫走卒"] },
+        { "gloss": "終於、最後", "words": [] }
+      ]},
+      { "book": "ㄘㄨˋ", "senses": [
+        { "gloss": "急忙、突然", "words": ["倉卒", "卒然"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "卒", "book": "ㄗㄨˊ", "what": "義項「死亡」與例詞「暴卒、病卒、卒死」", "reason": "和死亡有關，不收" },
+    { "char": "縱", "book": "ㄗㄨㄥˋ", "what": "例詞「縱身一跳」", "reason": "辭典沒有，改用「縱身」" },
+    { "char": "縱", "book": "ㄗㄨㄥ", "what": "例詞「縱貫公路」", "reason": "辭典沒有，改用「縱貫」" },
+    { "char": "卒", "book": "ㄗㄨˊ", "what": "例詞「卒償宿願」", "reason": "辭典沒有這個詞，只留義項" }
+  ],
+  "practice": [
+    { "type": "word", "char": "曾", "word": "曾經" },
+    { "type": "word", "char": "縱", "word": "縱橫" },
+    { "type": "word", "char": "燥", "word": "肉燥" },
+    { "type": "word", "char": "卒", "word": "倉卒" },
+    { "type": "pick", "char": "燥", "word": "天乾物燥", "text": "夏天天乾物燥，要做好防火。" },
+    { "type": "pick", "char": "曾", "word": "似曾相識", "text": "他的臉看起來似曾相識。" },
+    { "type": "pick", "char": "縱", "word": "縱虎歸山", "text": "把壞人放走，就像縱虎歸山。" },
+    { "type": "pick", "char": "燥", "word": "肉燥", "text": "哥哥最愛吃滷肉燥配白飯。" },
+    { "type": "pick", "char": "縱", "word": "縱容", "text": "父母不能一味縱容孩子。" },
+    { "type": "pick", "char": "卒", "word": "販夫走卒", "text": "不論販夫走卒或達官貴人，都該被尊重。" },
+    { "type": "pick", "char": "曾", "word": "曾經滄海", "text": "曾經滄海難為水。" },
+    { "type": "pick", "char": "燥", "word": "乾燥", "text": "冬天的空氣很乾燥。" }
+  ]
+}

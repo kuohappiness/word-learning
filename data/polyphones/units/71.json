@@ -1,0 +1,60 @@
+{
+  "unit": 71,
+  "page": 74,
+  "chars": {
+    "王": [
+      { "book": "ㄨㄤˊ", "senses": [
+        { "gloss": "君主，或一種爵位", "words": ["國王", "女王", "王侯將相"] },
+        { "gloss": "同類中的首領，或技藝最出色的人", "words": ["王牌"] },
+        { "gloss": "泛稱國家的", "words": ["王法", "王師", "王國"] }
+      ]},
+      { "book": "ㄨㄤˋ", "senses": [
+        { "gloss": "統治天下、稱王", "words": ["王天下"] }
+      ]}
+    ],
+    "嘔": [
+      { "book": "ㄡ", "senses": [
+        { "gloss": "歌唱", "words": [] },
+        { "gloss": "形容聲音，如小孩學語聲、搖櫓聲", "words": ["嘔啞"] }
+      ]},
+      { "book": "ㄡˇ", "senses": [
+        { "gloss": "吐", "words": ["嘔吐", "嘔血", "嘔心瀝血"] }
+      ]},
+      { "book": "ㄡˋ", "senses": [
+        { "gloss": "故意招惹、引人生氣", "words": ["嘔氣"] },
+        { "gloss": "生氣、心情不愉快", "words": [] }
+      ]}
+    ],
+    "拗": [
+      { "book": "ㄋㄧㄡˋ", "senses": [
+        { "gloss": "固執、倔強", "words": [] }
+      ]},
+      { "book": "ㄠˇ", "senses": [
+        { "gloss": "折", "words": ["拗花"] }
+      ]},
+      { "book": "ㄠˋ", "senses": [
+        { "gloss": "不順", "words": ["拗口"] },
+        { "gloss": "反抗、違背", "words": ["違拗"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "王", "book": "ㄨㄤˊ", "what": "例詞「歌王」", "reason": "辭典沒有這個詞" },
+    { "char": "嘔", "book": "ㄡ", "what": "例詞「歌嘔、嘔呀」", "reason": "辭典沒有這些詞" },
+    { "char": "嘔", "book": "ㄡˋ", "what": "例詞「很嘔」", "reason": "辭典沒有這個詞" },
+    { "char": "拗", "book": "ㄋㄧㄡˋ", "what": "例詞「脾氣拗」", "reason": "辭典沒有這個詞" },
+    { "char": "拗", "book": "ㄠˇ", "what": "例詞「拗折」", "reason": "辭典沒有這個詞" }
+  ],
+  "practice": [
+    { "type": "word", "char": "嘔", "word": "嘔吐" },
+    { "type": "word", "char": "嘔", "word": "嘔氣" },
+    { "type": "word", "char": "拗", "word": "拗口" },
+    { "type": "word", "char": "王", "word": "王國" },
+    { "type": "pick", "char": "拗", "word": "拗口", "text": "哥哥念著十分拗口的繞口令，卻一點也不打結。" },
+    { "type": "pick", "char": "嘔", "word": "嘔氣", "text": "何必跟他嘔氣，不值得。" },
+    { "type": "pick", "char": "嘔", "word": "嘔心瀝血", "text": "這些書是作者嘔心瀝血的成果。" },
+    { "type": "pick", "char": "王", "word": "王天下", "text": "有仁愛之心的君王，才能長久王天下。" },
+    { "type": "pick", "char": "拗", "word": "違拗", "text": "他不想違拗奶奶的好意，就收下了禮物。" },
+    { "type": "pick", "char": "王", "word": "王侯將相", "text": "古代的王侯將相，如今都成了歷史人物。" }
+  ]
+}

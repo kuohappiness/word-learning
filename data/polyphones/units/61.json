@@ -1,0 +1,57 @@
+{
+  "unit": 61,
+  "page": 64,
+  "chars": {
+    "盛": [
+      { "book": "ㄕㄥˋ", "senses": [
+        { "gloss": "興旺、繁茂", "words": ["旺盛", "興盛"] },
+        { "gloss": "熱鬧、規模大的", "words": ["盛況空前"] },
+        { "gloss": "深厚的", "words": ["盛意", "盛情難卻"] },
+        { "gloss": "豐富", "words": ["盛宴", "盛產"] },
+        { "gloss": "華麗", "words": ["盛裝"] },
+        { "gloss": "大、強烈", "words": ["盛怒"] }
+      ]},
+      { "book": "ㄔㄥˊ", "senses": [
+        { "gloss": "用容器裝東西", "words": ["盛飯", "盛湯"] }
+      ]}
+    ],
+    "勝": [
+      { "book": "ㄕㄥˋ", "senses": [
+        { "gloss": "贏、占上風", "words": ["勝利", "出奇制勝"] },
+        { "gloss": "超過、比得上", "words": ["略勝一籌"] },
+        { "gloss": "風景優美的地方", "words": ["勝景", "名勝"] }
+      ]},
+      { "book": "ㄕㄥ", "senses": [
+        { "gloss": "禁得起、承擔得了", "words": ["勝任", "喜不自勝"] },
+        { "gloss": "完全、盡", "words": ["不勝枚舉", "不可勝數"] }
+      ]}
+    ],
+    "茲": [
+      { "book": "ㄗ", "senses": [
+        { "gloss": "現在、這裡", "words": ["茲事體大"] }
+      ]},
+      { "book": "ㄘˊ", "senses": [
+        { "gloss": "古代西域國名用字", "words": ["龜茲"] }
+      ]}
+    ]
+  },
+  "skipped": [
+    { "char": "勝", "book": "ㄕㄥˋ", "what": "例詞「勝過」", "reason": "辭典沒有這個詞" }
+  ],
+  "practice": [
+    { "type": "word", "char": "盛", "word": "盛行" },
+    { "type": "word", "char": "盛", "word": "盛湯" },
+    { "type": "word", "char": "勝", "word": "勝任" },
+    { "type": "word", "char": "勝", "word": "獲勝" },
+    { "type": "pick", "char": "茲", "word": "念茲在茲", "text": "師父的教導，我念茲在茲，一刻也不敢忘。" },
+    { "type": "pick", "char": "勝", "word": "戰勝", "text": "我們一定能戰勝困難。" },
+    { "type": "pick", "char": "盛", "word": "盛況空前", "text": "這次園遊會盛況空前，來了好多人。" },
+    { "type": "pick", "char": "勝", "word": "不可勝數", "text": "喜歡這位作家的讀者多得不可勝數。" },
+    { "type": "pick", "char": "盛", "word": "盛宴", "text": "主人準備了一桌盛宴招待客人。" },
+    { "type": "pick", "char": "盛", "word": "盛飯", "text": "媽媽幫大家盛飯。" },
+    { "type": "pick", "char": "勝", "word": "名勝", "text": "這裡是有名的風景名勝。" },
+    { "type": "pick", "char": "盛", "word": "盛情難卻", "text": "主人盛情難卻，我們只好多吃一碗。" },
+    { "type": "pick", "char": "茲", "word": "茲事體大", "text": "茲事體大，必須謹慎處理。" },
+    { "type": "pick", "char": "盛", "word": "盛怒", "text": "他在盛怒之下說錯了話，後來道了歉。" }
+  ]
+}
