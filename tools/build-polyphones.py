@@ -232,6 +232,9 @@ def build(D, units):
                     if rq.get(k):
                         item[k] = rq[k]
                 item['answer'] = rq['answer']
+                if t == 'odd':
+                    # 四個詞各自的讀音（取自辭典），App 答完後標在每個詞下面
+                    item['readings'] = {w: s for w, s in rq['per']}
                 app_unit['practice'].append(item)
             ru['practice'].append(rq)
         app['units'].append(app_unit)

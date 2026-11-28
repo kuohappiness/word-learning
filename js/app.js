@@ -3,6 +3,7 @@ import * as V from './views.js';
 import * as S from './store.js';
 import { fetchEntry, fetchQuiz, fetchFeedback, modeOf } from './api.js';
 import { providerOf, hasQuiz } from './engine.js';
+import { loadPoly, unitQuestions, unitList, reviewQuestion, questionWord, polyChar } from './poly.js';
 
 const cfg = window.WL_CONFIG || {};
 const app = document.getElementById('app');
@@ -19,6 +20,8 @@ let session = null; // 目前這個字詞的小測驗進度
 let rs = null; // 錯題複習進度
 let filter = null; // 錯題複習的篩選條件
 let current = null; // 目前畫面用到的字詞內容
+let pp = null; // 多音字讀音練習的進度
+let polyData = null; // data/polyphones.json，載入一次
 let lastHash = null;
 
 const shuffle = (a) => {
@@ -196,7 +199,41 @@ function routeSetup() {
   paint(V.viewSetup({ worker: mode() === 'worker' }));
 }
 
-function routeCard(word) {
+// 多音字一律先用本機的多音字資料（注音來自辭典）畫出字卡，不用等 AI；
+// AI 的學習卡（形近字、小測驗）在背景準備，好了再補上
+async function withPoly(word) {
+  if ([...word].length !== 1) return null;
+  polyData = polyData || await loadPoly();
+  return polyChar(polyData, word);
+}
+
+function routePolyChar(ch, poly) {
+  const age = state.settings.age;
+  const myHash = location.hash;
+  const draw = (entry) => {
+    if (location.hash !== myHash) return;
+    paint(V.viewPolyChar({ ch, poly, entry, settings: state.settings, canQuiz: !!entry && (hasQuiz(entry) || canMakeQuiz()) }), 'home');
+  };
+  const cached = (current && current.word === ch && current.age === age) ? current : S.entryGet(ch, age);
+  S.touchWord(state, ch, 'char');
+  persist();
+  draw(cached);
+  if (cached || mode() === 'demo') return;
+  fetchEntry(ch, state.settings, cfg, () => {})
+    .then((entry) => {
+      if (!entry || entry.type !== 'char') return;
+      entry.age = entry.age || age;
+      S.entrySet(ch, age, entry);
+      current = entry;
+      prepareQuiz(entry).catch(() => {});
+      draw(entry);
+    })
+    .catch(() => {}); // 連不上 AI 也沒關係，讀音區已經完整
+}
+
+async function routeCard(word) {
+  const poly = await withPoly(word);
+  if (poly) { routePolyChar(word, poly); return; }
   withEntry(word, (entry) => {
     if (!WORD_TYPES.includes(entry.type)) { paint(V.viewNotWord(entry, word)); return; }
     S.touchWord(state, entry.word, entry.type);
@@ -256,7 +293,36 @@ function routeReview() {
   if (!filter) {
     filter = { from: S.earliestSeen(state), to: S.today(), scope: 'wrong', stars: [1, 2, 3], count: 10 };
   }
-  paint(V.viewReview({ f: filter, list: S.filterForReview(state, filter) }), 'review');
+  paint(V.viewReview({ f: filter, list: S.filterForReview(state, filter), polyUnits: polyData ? unitList(polyData).length : 0 }), 'review');
+  if (!polyData) loadPoly().then((d) => { if (d) { polyData = d; if (location.hash === '#/review') routeReview(); } });
+}
+
+// ───────── 多音字讀音練習 ─────────
+async function routePolyList() {
+  polyData = polyData || await loadPoly();
+  if (!polyData) { paint(V.viewError('network', '')); return; }
+  paint(V.viewPolyList({ list: unitList(polyData), scores: state.poly || {} }), 'review');
+}
+
+async function routePractice(unitStr, from) {
+  const unit = Number(unitStr);
+  polyData = polyData || await loadPoly();
+  if (!polyData) { paint(V.viewError('network', '')); return; }
+  if (!pp || pp.unit !== unit || (pp.from || null) !== (from || null)) {
+    const qs = unitQuestions(polyData, unit);
+    if (!qs.length) { location.replace('#/pl'); return; }
+    pp = { unit, from: from || null, back: from ? `#/w/${enc(from)}` : '#/pl', qs, i: 0, picked: null, misses: [], saved: false };
+  }
+  if (pp.i >= pp.qs.length) {
+    if (!pp.saved && !pp.retry) {
+      pp.saved = true;
+      S.setPolyScore(state, unit, pp.qs.length - pp.misses.length, pp.qs.length);
+      persist();
+    }
+    paint(V.viewPracticeDone({ pp }));
+    return;
+  }
+  paint(V.viewPractice({ pp }));
 }
 
 function routeReviewQ() {
@@ -264,6 +330,17 @@ function routeReviewQ() {
   if (rs.i >= rs.list.length) { paint(V.viewReviewDone({ rs }), 'review'); return; }
   const word = rs.list[rs.i];
   const skip = () => { rs.i += 1; rs.picked = null; routeReviewQ(); };
+  const rec = state.words[word];
+  if (rec && rec.poly) {
+    const ask = (d) => {
+      const q = d && reviewQuestion(d, rec.poly.char, word, rec.poly.answer);
+      if (!q) { skip(); return; }
+      if (!rs.pq || rs.pq.word !== word) rs.pq = q;
+      paint(V.viewReviewPoly({ q: rs.pq, rs }));
+    };
+    if (polyData) ask(polyData); else loadPoly().then((d) => { polyData = d; if (location.hash === '#/rq' && rs.list[rs.i] === word) ask(d); });
+    return;
+  }
   withEntry(word, (entry) => {
     if (!WORD_TYPES.includes(entry.type)) { skip(); return; }
     if (hasQuiz(entry)) { paint(V.viewReviewQ({ entry, rs })); return; }
@@ -291,6 +368,8 @@ const routes = [
   [/^#\/review$/, routeReview],
   [/^#\/rq$/, routeReviewQ],
   [/^#\/me$/, routeMe],
+  [/^#\/pl$/, routePolyList],
+  [/^#\/pp\/(\d+)(?:\/(.+))?$/, routePractice],
 ];
 
 function render() {
@@ -299,11 +378,11 @@ function render() {
   for (const [re, fn] of routes) {
     const m = hash.match(re);
     if (m) {
-      let arg = null;
-      if (m[1]) {
-        try { arg = decodeURIComponent(m[1]); } catch { arg = m[1]; }
-      }
-      fn(arg);
+      const args = m.slice(1).map((s) => {
+        if (s == null) return null;
+        try { return decodeURIComponent(s); } catch { return s; }
+      });
+      fn(...args);
       return;
     }
   }
@@ -397,9 +476,50 @@ const actions = {
     persist();
     render();
   },
+  rppick(el) {
+    if (!rs || rs.picked || !rs.pq) return;
+    rs.ppPicked = el.dataset.v;
+    const ok = rs.ppPicked === rs.pq.answer;
+    rs.picked = ok ? 'c' : 'w';
+    const w = S.recordReview(state, rs.list[rs.i], ok);
+    rs.results.push({ word: rs.list[rs.i], ok, graduated: w.graduated });
+    persist();
+    render();
+  },
+  toggleReading(el) {
+    const open = el.getAttribute('aria-expanded') !== 'true';
+    el.setAttribute('aria-expanded', String(open));
+    const body = document.getElementById(el.getAttribute('aria-controls'));
+    if (body) body.hidden = !open;
+  },
+  ppPick(el) {
+    if (!pp || pp.picked != null) return;
+    const q = pp.qs[pp.i];
+    pp.picked = el.dataset.v;
+    if (pp.picked !== q.answer) {
+      pp.misses.push({ q, picked: pp.picked });
+      const answer = q.type === 'odd' ? q.readings[q.answer] : q.answer;
+      S.recordPolyWrong(state, questionWord(q), q.char, answer);
+      persist();
+    }
+    render();
+  },
+  ppNext() {
+    if (!pp) return;
+    pp.i += 1;
+    pp.picked = null;
+    render();
+  },
+  ppRetry() {
+    if (!pp || !pp.misses.length) return;
+    pp = { ...pp, qs: pp.misses.map((m) => m.q), i: 0, picked: null, misses: [], retry: true };
+    render();
+  },
   rnext() {
     rs.i += 1;
     rs.picked = null;
+    rs.ppPicked = null;
+    rs.pq = null;
     rs.order = shuffle(['c', 'w']);
     render();
   },

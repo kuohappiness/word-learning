@@ -311,11 +311,12 @@ export function viewWrite({ entry, session }) {
 }
 
 // ───────── 錯題複習 ─────────
-export function viewReview({ f, list }) {
+export function viewReview({ f, list, polyUnits = 0 }) {
   const tog = (act, val, on, label, aria = '') => `<button type="button" class="tog${on ? ' on' : ''}" aria-pressed="${on}" data-act="${act}" data-v="${val}"${aria ? ` aria-label="${aria}"` : ''}>${label}</button>`;
   const n = f.count === 'all' ? list.length : Math.min(list.length, f.count);
   const rows = list.slice(0, 5).map((w) => `<a class="wrow" href="#/w/${enc(w.word)}"><span class="ww">${esc(w.word)}</span><span class="stars" role="img" aria-label="${w.stars || 1} 顆星">${starRow(w.stars || 1, 13)}</span><span class="wd">${esc(w.firstSeen.slice(5).replace('-', '/'))}</span>${w.wrong ? `<span class="cnt">錯 ${w.wrong}</span>` : ''}</a>`).join('');
   return `<h1 class="page">錯題複習</h1>
+  ${polyEntry(polyUnits)}
   <div class="card filters">
     <div class="f"><div class="f-t">${icon.calendar}<span>日期區間</span></div>
       <div class="grid2 tight">
@@ -385,4 +386,138 @@ export function viewMe({ state, mode }) {
   <div class="ladder">${ladder}</div>
   <div class="row-between sec-row"><span class="strong">貼紙收藏</span><span class="muted">${owned.length} / ${STICKER_TOTAL}</span></div>
   <div class="stickers">${tiles}</div>`;
+}
+
+// ───────── 多音字 ─────────
+// 讀音只取自 data/polyphones.json（注音來自教育部辭典）。字卡先列出每個讀音和例詞，點開看意思。
+
+const chev = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const arrowRight = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+
+// 例詞裡被查的字用主色標出
+const markChar = (w, ch) => [...w].map((c) => (c === ch ? `<b>${esc(c)}</b>` : esc(c))).join('');
+
+function polySenses(ch, r) {
+  return r.senses.map((s) => `<div class="sense"><p class="gl">${esc(s.gloss)}${s.note ? `<small>${esc(s.note)}</small>` : ''}</p>${s.words.length ? `<div class="chips">${s.words.map((w) => `<a class="chip" href="#/w/${enc(w.w)}">${markChar(w.w, ch)}</a>`).join('')}</div>` : ''}</div>`).join('');
+}
+
+function polyFirstWord(r) {
+  for (const s of r.senses) if (s.words.length) return s.words[0].w;
+  return '';
+}
+
+export function polyReadings(ch, poly) {
+  const items = poly.readings.map((r, i) => {
+    const words = r.senses.flatMap((s) => s.words.map((w) => w.w));
+    const sum = words.length ? words.slice(0, 3).map((w) => markChar(w, ch)).join('・') : esc(r.senses[0].gloss);
+    const fw = polyFirstWord(r);
+    const id = `rd-${i}`;
+    return `<div class="ritem"><div class="rrow"><button type="button" class="rbtn" aria-expanded="false" aria-controls="${id}" data-act="toggleReading"><span class="rd-zy">${esc(r.zhuyin)}</span><span class="sum">${sum}</span><span class="chev">${chev}</span></button>${fw ? speakBtn(fw, `聽「${fw}」的讀音`) : '<span class="speak-gap"></span>'}</div><div class="rbody" id="${id}" hidden>${polySenses(ch, r)}</div></div>`;
+  }).join('');
+  return `<h2 class="sec">${poly.readings.length} 個讀音</h2><div class="rlist">${items}</div>`;
+}
+
+// 多音字的字卡：讀音區取代「意思」和「常用詞」；有 AI 寫的形近字就接在後面
+export function viewPolyChar({ ch, poly, entry, settings, canQuiz }) {
+  const looks = ((entry && entry.lookalikes) || []).filter((l) => l && l.char);
+  const anchor = looks.length >= 2
+    ? `<section class="anchor"><h2>${esc(entry.lookalike_title || '看偏旁，就分得清')}</h2><div class="tiles">${looks.map((l) => `<div class="tile${l.char === ch ? ' on' : ''}"><span class="tile-top"><span class="tile-ch">${esc(l.char)}</span>${settings.zhuyin && l.zhuyin ? `<span class="tile-zy">${esc(l.zhuyin)}</span>` : ''}</span><span>${esc(l.part)}</span><span class="muted">${esc(l.hint)}${l.word ? ` → ${esc(l.word)}` : ''}</span></div>`).join('')}</div></section>`
+    : '';
+  return `${backBar('#/')}
+  <section class="card charhead"><span class="bigchar">${esc(ch)}</span></section>
+  ${polyReadings(ch, poly)}
+  ${anchor}
+  <a class="btn primary block" href="#/pp/${poly.unit}/${enc(ch)}">讀音練習</a>
+  ${canQuiz && entry ? `<a class="btn secondary block tight" href="#/q1/${enc(ch)}">小測驗</a>` : ''}`;
+}
+
+function practiceTitle(q) {
+  if (q.type === 'word') return `「${q.word}」的「${q.char}」怎麼讀？`;
+  if (q.type === 'odd') return `哪一個詞的「${q.char}」，讀音和其他三個不一樣？`;
+  return `句子裡的「${q.char}」怎麼讀？`;
+}
+
+function practiceBody(q) {
+  const word = [...q.word || ''];
+  if (q.type === 'word') return `<div class="qword">${word.map((c) => `<span${c === q.char ? ' class="t"' : ''}>${esc(c)}</span>`).join('')}</div>`;
+  if (q.type === 'odd') return '';
+  const wHtml = `<span class="w">${word.map((c) => (c === q.char ? `<span class="t">${esc(c)}</span>` : esc(c))).join('')}</span>`;
+  return `<div class="card"><p class="qsent">${esc(q.text).split(esc(q.word)).join(wHtml)}</p></div>`;
+}
+
+// 一題讀音題。作答前不放朗讀鍵（一念就說出答案），答完才出現
+export function practiceQuestion(q, picked, act) {
+  const opts = q.type === 'odd' ? q.words : q.options;
+  const done = picked != null;
+  const optHtml = opts.map((o) => {
+    let cls = `zo${q.type === 'odd' ? ' word' : ''}`;
+    let mk = '';
+    if (done) {
+      if (o === q.answer) { cls += ' right'; mk = `<span class="mk">${icon.check}</span><span class="sr">正確答案：</span>`; }
+      else if (o === picked) { cls += ' wrong'; mk = `<span class="mk">${icon.x}</span><span class="sr">你選的：</span>`; }
+      else cls += ' dim';
+    }
+    const z2 = q.type === 'odd' && done && q.readings && q.readings[o] ? `<span class="z2">${esc(q.readings[o])}</span>` : '';
+    return done
+      ? `<div class="${cls}">${mk}<span>${esc(o)}</span>${z2}</div>`
+      : `<button type="button" class="${cls}" data-act="${act}" data-v="${esc(o)}">${esc(o)}</button>`;
+  }).join('');
+  let fb = '';
+  if (done) {
+    const head = picked === q.answer ? '<strong class="hl">答對了。</strong>' : '<strong class="bad">再想想。</strong>';
+    let text;
+    let say;
+    if (q.type === 'odd') {
+      const rz = q.readings && q.readings[q.answer];
+      const oz = q.readings && q.readings[q.words.find((w) => w !== q.answer)];
+      text = `「${esc(q.answer)}」的「${esc(q.char)}」讀 <span class="nw">${esc(rz)}</span>，其他三個讀 <span class="nw">${esc(oz)}</span>。`;
+      say = q.answer;
+    } else {
+      text = `「${esc(q.word)}」的「${esc(q.char)}」讀 <span class="nw">${esc(q.answer)}</span>${q.gloss ? `，意思是${esc(q.gloss)}` : ''}。`;
+      say = q.word;
+    }
+    fb = `<div class="fbrow"><p class="fb">${head}${text}</p>${speakBtn(say, `聽「${say}」`)}</div>`;
+  }
+  const cols = opts.length === 3 || opts.length >= 5 ? ' c3' : '';
+  return `<h1 class="title">${esc(practiceTitle(q))}</h1>${practiceBody(q)}<div class="zopts${cols}">${optHtml}</div>${fb}`;
+}
+
+export function viewPractice({ pp }) {
+  const q = pp.qs[pp.i];
+  const last = pp.i === pp.qs.length - 1;
+  return `${backBar(pp.back, '結束練習', `${pp.i + 1} / ${pp.qs.length}`)}
+  ${practiceQuestion(q, pp.picked, 'ppPick')}
+  ${pp.picked != null ? `<button type="button" class="btn primary block" data-act="ppNext">${last ? '看結果' : '下一題'}</button>` : ''}`;
+}
+
+export function viewPracticeDone({ pp }) {
+  const n = pp.qs.length - pp.misses.length;
+  const rows = pp.misses.map((m) => {
+    const w = m.q.type === 'odd' ? m.q.answer : m.q.word;
+    const z = m.q.type === 'odd' ? `讀 ${esc(m.q.readings[m.q.answer])}` : `<s>${esc(m.picked)}</s>${esc(m.q.answer)}`;
+    return `<div class="mrow"><span class="mw">${esc(w)}</span><span class="mz">${z}</span>${speakBtn(w, `聽「${w}」`)}</div>`;
+  }).join('');
+  const back = pp.from ? ['回到字卡', `#/w/${enc(pp.from)}`] : ['回到列表', '#/pl'];
+  return `${backBar(pp.back, back[0])}
+  <div class="done-head">${mascot(pp.misses.length ? 'book' : 'plain', 72)}<div><h1>這一組練完了</h1><p>答對 <span class="hl score">${n} / ${pp.qs.length}</span></p></div></div>
+  ${pp.misses.length ? `<h2 class="sec">再看一次答錯的</h2>${rows}<p class="muted small">這些詞已經加進錯題本。</p>` : '<p>全部答對，這一組的讀音你都分得清了。</p>'}
+  ${pp.misses.length ? '<button type="button" class="btn primary block" data-act="ppRetry">錯的再練一次</button>' : ''}
+  <a class="btn ${pp.misses.length ? 'secondary block tight' : 'primary block'}" href="${back[1]}">${back[0]}</a>`;
+}
+
+export function viewPolyList({ list, scores }) {
+  const rows = list.map((u) => {
+    const s = scores[u.unit];
+    return `<a class="urow" href="#/pp/${u.unit}"><span class="un">${u.unit}</span><span class="uc">${u.chars.map(esc).join('')}</span><span class="us${s ? ' ok' : ''}">${s ? `${s.ok} / ${s.n}` : `${u.n} 題`}</span></a>`;
+  }).join('');
+  return `${backBar('#/review')}<h1 class="page">多音字練習</h1>${rows}`;
+}
+
+export const polyEntry = (n) => `<a class="entry" href="#/pl"><span class="et">多音字練習</span>${n ? `<span class="es">${n} 組</span>` : ''}${arrowRight}</a>`;
+
+export function viewReviewPoly({ q, rs }) {
+  const last = rs.i === rs.list.length - 1;
+  return `${backBar('#/review', '結束複習', `${rs.i + 1} / ${rs.list.length}`)}
+  ${practiceQuestion(q, rs.ppPicked, 'rppick')}
+  ${rs.picked ? `<button type="button" class="btn primary block" data-act="rnext">${last ? '看結果' : '下一題'}</button>` : ''}`;
 }
