@@ -1,0 +1,55 @@
+{
+  "unit": 72,
+  "page": 75,
+  "chars": {
+    "磕": { "radical": "石", "readings": [
+      { "book": "ㄎㄜ", "senses": [
+        { "gloss": "撞在硬的東西上", "words": ["磕碰"] },
+        { "gloss": "跪下用頭碰地行禮", "words": ["磕頭"] }
+      ]}
+    ]},
+    "闔": { "radical": "門", "readings": [
+      { "book": "ㄏㄜˊ", "senses": [
+        { "gloss": "關閉、合上", "words": ["闔眼", "開闔"] },
+        { "gloss": "全部", "words": ["闔家", "闔府", "闔第光臨"] }
+      ]}
+    ]},
+    "嗑": { "radical": "口", "readings": [
+      { "book": "ㄎㄜˋ", "senses": [
+        { "gloss": "用門牙咬開硬殼", "note": "例如：嗑瓜子", "words": [] }
+      ]}
+    ]},
+    "瞌": { "radical": "目", "readings": [
+      { "book": "ㄎㄜ", "senses": [
+        { "gloss": "閉上眼睛想睡", "words": ["瞌睡", "打瞌睡"] }
+      ]}
+    ]},
+    "蓋": { "radical": "艸", "readings": [
+      { "book": "ㄍㄞˋ", "senses": [
+        { "gloss": "遮住", "words": ["遮蓋"] },
+        { "gloss": "蓋住東西的器具", "words": ["鍋蓋"] },
+        { "gloss": "印上", "words": ["蓋章"] },
+        { "gloss": "勝過", "words": ["蓋世"] },
+        { "gloss": "腿上的關節", "words": ["膝蓋"] }
+      ]}
+    ]}
+  },
+  "tip": "右邊或下面都是「盍」，看另一半：「石」的「磕」是撞到石頭一類硬東西；「門」的「闔」是把門關上；「口」的「嗑」用牙咬；「目」的「瞌」是眼睛閉上想睡；「艹」的「蓋」本來指用茅草編成的覆蓋物。",
+  "skipped": [
+    { "char": "嗑", "what": "義項「吸食毒品」（例：嗑藥）", "reason": "不適合兒少，不收" },
+    { "char": "嗑", "what": "例詞「嗑瓜子」", "reason": "辭典沒收，只寫在說明" },
+    { "char": "磕", "what": "例詞「磕破」「磕拜」", "reason": "辭典沒收，改用「磕碰」" }
+  ],
+  "practice": [
+    { "type": "fill", "char": "瞌", "word": "打瞌睡", "text": "他上課不專心，老是打瞌睡。" },
+    { "type": "fill", "char": "蓋", "word": "膝蓋", "text": "他騎車跌倒，膝蓋撞到地上，痛了好幾天。" },
+    { "type": "fill", "char": "磕", "word": "磕碰", "text": "搬家時要小心，別讓家具磕碰到。" },
+    { "type": "fill", "char": "闔", "word": "闔眼", "text": "他趁著工作空檔，闔眼休息一下。" },
+    { "type": "fill", "char": "蓋", "word": "蓋章", "text": "這份文件要本人親自蓋章才行。" },
+    { "type": "fix", "char": "瞌", "wrong": "嗑", "word": "瞌睡", "text": "午餐吃太飽，下午上課一直想瞌睡。" },
+    { "type": "fix", "char": "磕", "wrong": "瞌", "word": "磕頭", "text": "過年時，有些地方的晚輩會向長輩磕頭拜年。" },
+    { "type": "fix", "char": "闔", "wrong": "蓋", "word": "闔家", "text": "祝您闔家平安。" },
+    { "type": "fix", "char": "蓋", "wrong": "闔", "word": "遮蓋", "text": "烏雲遮蓋了月亮。" },
+    { "type": "idiom", "char": "闔", "word": "闔第光臨", "hint": "邀請全家一起來" }
+  ]
+}
