@@ -1,0 +1,56 @@
+{
+  "unit": 59,
+  "page": 62,
+  "chars": {
+    "斟": { "radical": "斗", "readings": [
+      { "book": "ㄓㄣ", "senses": [
+        { "gloss": "倒入（茶、酒）", "words": ["斟酒"] },
+        { "gloss": "仔細考慮", "words": ["斟酌"] }
+      ]}
+    ]},
+    "湛": { "radical": "水", "readings": [
+      { "book": "ㄓㄢˋ", "senses": [
+        { "gloss": "深厚", "words": ["精湛"] },
+        { "gloss": "清澈", "words": ["湛藍"] }
+      ]}
+    ]},
+    "堪": { "radical": "土", "readings": [
+      { "book": "ㄎㄢ", "senses": [
+        { "gloss": "承受、忍受", "words": ["難堪", "不堪一擊"] },
+        { "gloss": "可以、能夠", "words": ["堪稱", "不堪設想"] }
+      ]}
+    ]},
+    "勘": { "radical": "力", "readings": [
+      { "book": "ㄎㄢ", "senses": [
+        { "gloss": "校正、核對", "words": ["勘誤", "校勘"] },
+        { "gloss": "實地察看", "words": ["勘察", "勘測", "勘驗"] }
+      ]}
+    ]},
+    "甚": { "radical": "甘", "readings": [
+      { "book": "ㄕㄣˋ", "senses": [
+        { "gloss": "很、非常；更進一步", "words": ["甚至"] },
+        { "gloss": "過分", "words": ["欺人太甚"] }
+      ]}
+    ]}
+  },
+  "tip": "裡面都有「甚」：「斗」的「斟」是用勺子倒；「氵」的「湛」是水又深又清；「土」的「堪」本來指高起的土地，引申為承受、能夠；「力」的「勘」要出力實地察看。",
+  "skipped": [
+    { "char": "斟", "what": "例詞「斟茶」", "reason": "辭典沒收，改用「斟酒」「斟酌」" },
+    { "char": "湛", "what": "例詞「工夫湛深」", "reason": "辭典沒收，改用「精湛」" },
+    { "char": "堪", "what": "例詞「足堪重任」「花開堪折直須折」", "reason": "辭典沒收，改用「堪稱」" },
+    { "char": "甚", "what": "例詞「甚多」「甚好」「甚佳」", "reason": "辭典沒收，改用「甚至」" }
+  ],
+  "practice": [
+    { "type": "fill", "char": "斟", "word": "斟酌", "text": "他寫作時會仔細斟酌用字。" },
+    { "type": "fill", "char": "堪", "word": "堪稱", "text": "這場比賽，守門員的表現堪稱完美。" },
+    { "type": "fill", "char": "湛", "word": "精湛", "text": "他是一位技藝精湛的演奏家。" },
+    { "type": "fill", "char": "勘", "word": "勘察", "text": "警察正在現場勘察車禍的原因。" },
+    { "type": "fill", "char": "堪", "word": "不堪一擊", "text": "對手的防守不堪一擊，我們很快就得分了。" },
+    { "type": "fill", "char": "湛", "word": "湛藍", "text": "天空湛藍，空氣清新。" },
+    { "type": "fix", "char": "堪", "wrong": "勘", "word": "堪稱", "text": "她的糕餅手藝堪稱全臺第一。" },
+    { "type": "fix", "char": "斟", "wrong": "堪", "word": "斟酌", "text": "這件事要好好斟酌再決定。" },
+    { "type": "fix", "char": "勘", "wrong": "堪", "word": "勘測", "text": "工程師正在勘測地形。" },
+    { "type": "idiom", "char": "甚", "word": "欺人太甚", "hint": "欺負人到了讓人受不了的地步" },
+    { "type": "idiom", "char": "堪", "word": "不堪設想", "hint": "後果壞到無法想像" }
+  ]
+}
