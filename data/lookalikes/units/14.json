@@ -1,0 +1,56 @@
+{
+  "unit": 14,
+  "page": 17,
+  "chars": {
+    "分": { "radical": "刀", "readings": [
+      { "book": "ㄈㄣ", "senses": [
+        { "gloss": "分開、離開", "words": ["分離", "分道揚鑣"] },
+        { "gloss": "一起承擔", "words": ["分擔", "分憂解勞"] },
+        { "gloss": "辨別", "words": ["分析", "分辨"] }
+      ]}
+    ]},
+    "紛": { "radical": "糸", "readings": [
+      { "book": "ㄈㄣ", "senses": [
+        { "gloss": "雜亂、多", "words": ["紛亂", "繽紛", "議論紛紛"] },
+        { "gloss": "爭吵、爭執", "words": ["糾紛", "排難解紛"] }
+      ]}
+    ]},
+    "芬": { "radical": "艸", "readings": [
+      { "book": "ㄈㄣ", "senses": [
+        { "gloss": "香氣", "words": ["芬芳"] }
+      ]}
+    ]},
+    "氛": { "radical": "气", "readings": [
+      { "book": "ㄈㄣ", "senses": [
+        { "gloss": "周圍的感覺、景象", "words": ["氣氛", "氛圍"] }
+      ]}
+    ]},
+    "吩": { "radical": "口", "readings": [
+      { "book": "ㄈㄣ", "senses": [
+        { "gloss": "交代別人去做", "words": ["吩咐"] }
+      ]}
+    ]}
+  },
+  "tip": "右邊或下面都是「分」，看另一半：「糸」的「紛」像絲線亂成一團，是雜亂、糾紛；「艹」的「芬」是花草的香氣；「气」的「氛」是氣氛；「口」的「吩」是用嘴交代，吩咐。",
+  "related": [
+    { "char": "份", "word": "一份" },
+    { "char": "忿", "word": "忿怒" },
+    { "char": "盆", "word": "臉盆" },
+    { "char": "扮", "word": "打扮" }
+  ],
+  "skipped": [
+    { "char": "分", "what": "補充形近字「雰」（雨雪雰雰）", "reason": "學生少用，不收" }
+  ],
+  "practice": [
+    { "type": "fill", "char": "芬", "word": "芬芳", "text": "桂花開了，整個院子都是芬芳的香氣。" },
+    { "type": "fill", "char": "紛", "word": "議論紛紛", "text": "聽說要換座位，全班議論紛紛。" },
+    { "type": "fill", "char": "氛", "word": "氣氛", "text": "園遊會的氣氛很熱鬧。" },
+    { "type": "fill", "char": "分", "word": "分析", "text": "老師帶我們分析這篇文章的段落。" },
+    { "type": "fill", "char": "紛", "word": "糾紛", "text": "兩個人有糾紛時，可以請老師幫忙調解。" },
+    { "type": "fill", "char": "吩", "word": "吩咐", "text": "一切照媽媽的吩咐，我先把碗洗好。" },
+    { "type": "fix", "char": "分", "wrong": "紛", "word": "分道揚鑣", "text": "畢業後，兩個好朋友分道揚鑣，各自追求夢想。" },
+    { "type": "fix", "char": "紛", "wrong": "分", "word": "繽紛", "text": "秋天的山上，楓葉五彩繽紛。" },
+    { "type": "fix", "char": "氛", "wrong": "芬", "word": "氣氛", "text": "生日會的氣氛溫馨又快樂。" },
+    { "type": "fix", "char": "芬", "wrong": "紛", "word": "芬芳", "text": "花店裡飄出淡淡的芬芳。" }
+  ]
+}

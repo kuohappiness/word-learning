@@ -13,3 +13,7 @@
 ## 多音字
 
 `polyphones.json` 是常考多音字的讀音分組、白話義項、例詞與練習題，注音一樣只取自上面的《重編本》資料。整理方式與格式見 [`polyphones/README.md`](polyphones/README.md)。
+
+## 形近字
+
+`lookalikes.json` 是常考形近字的分組、部首、白話義項、例詞、分辨方法與練習題，注音一樣只取自上面的《重編本》資料。整理方式與格式見 [`lookalikes/README.md`](lookalikes/README.md)。

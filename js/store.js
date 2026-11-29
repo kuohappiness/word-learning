@@ -74,6 +74,7 @@ function defaults() {
     words: {},
     stickers: {},
     poly: {},
+    looks: {},
   };
 }
 
@@ -87,6 +88,7 @@ export function load() {
         words: raw.words || {},
         stickers: raw.stickers || {},
         poly: raw.poly || {},
+        looks: raw.looks || {},
       };
     }
   } catch { /* 資料壞掉就從頭開始 */ }
@@ -133,6 +135,19 @@ export function recordPolyWrong(state, word, char, answer) {
 export function setPolyScore(state, unit, ok, n) {
   if (!state.poly) state.poly = {};
   state.poly[unit] = { ok, n, date: today() };
+}
+
+// 形近字練習答錯：記下這個詞要考的字和它在哪一組，錯題複習再考一次
+export function recordLookWrong(state, word, char, unit) {
+  const w = recordWrong(state, word);
+  w.look = { char, unit };
+  return w;
+}
+
+// 形近字練習每一組最近一次的成績
+export function setLookScore(state, unit, ok, n) {
+  if (!state.looks) state.looks = {};
+  state.looks[unit] = { ok, n, date: today() };
 }
 
 // 小測驗答對：算學會。回傳是不是第一次學會

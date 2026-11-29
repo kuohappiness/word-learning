@@ -4,6 +4,7 @@ import * as S from './store.js';
 import { fetchEntry, fetchQuiz, fetchFeedback, modeOf } from './api.js';
 import { providerOf, hasQuiz, dropSentencesWithoutWord } from './engine.js';
 import { loadPoly, unitQuestions, unitList, reviewQuestion, questionWord, polyChar } from './poly.js';
+import * as L from './looks.js';
 
 const cfg = window.WL_CONFIG || {};
 const app = document.getElementById('app');
@@ -22,6 +23,8 @@ let filter = null; // 錯題複習的篩選條件
 let current = null; // 目前畫面用到的字詞內容
 let pp = null; // 多音字讀音練習的進度
 let polyData = null; // data/polyphones.json，載入一次
+let lookData = null; // data/lookalikes.json，載入一次
+let lp = null; // 形近字練習的進度
 let lastHash = null;
 
 const shuffle = (a) => {
@@ -207,12 +210,19 @@ async function withPoly(word) {
   return polyChar(polyData, word);
 }
 
-function routePolyChar(ch, poly) {
+// 單一字在形近字資料裡有沒有一組；有就用資料畫形近字區，取代 AI 寫的
+async function withLooks(word) {
+  if ([...word].length !== 1) return null;
+  lookData = lookData || await L.loadLooks();
+  return lookData ? L.lookArea(lookData, word) : null;
+}
+
+function routePolyChar(ch, poly, looks = null) {
   const age = state.settings.age;
   const myHash = location.hash;
   const draw = (entry) => {
     if (location.hash !== myHash) return;
-    paint(V.viewPolyChar({ ch, poly, entry, settings: state.settings, canQuiz: !!entry && (hasQuiz(entry) || canMakeQuiz()) }), 'home');
+    paint(V.viewPolyChar({ ch, poly, entry, looks, settings: state.settings, canQuiz: !!entry && (hasQuiz(entry) || canMakeQuiz()) }), 'home');
   };
   const cached = (current && current.word === ch && current.age === age) ? current : dropSentencesWithoutWord(S.entryGet(ch, age));
   S.touchWord(state, ch, 'char');
@@ -232,13 +242,13 @@ function routePolyChar(ch, poly) {
 }
 
 async function routeCard(word) {
-  const poly = await withPoly(word);
-  if (poly) { routePolyChar(word, poly); return; }
+  const [poly, looks] = await Promise.all([withPoly(word), withLooks(word)]);
+  if (poly) { routePolyChar(word, poly, looks); return; }
   withEntry(word, (entry) => {
     if (!WORD_TYPES.includes(entry.type)) { paint(V.viewNotWord(entry, word)); return; }
     S.touchWord(state, entry.word, entry.type);
     persist();
-    paint(V.viewCard({ entry, settings: state.settings, canQuiz: hasQuiz(entry) || canMakeQuiz() }));
+    paint(V.viewCard({ entry, looks: entry.type === 'char' ? looks : null, settings: state.settings, canQuiz: hasQuiz(entry) || canMakeQuiz() }));
   });
 }
 
@@ -293,8 +303,44 @@ function routeReview() {
   if (!filter) {
     filter = { from: S.earliestSeen(state), to: S.today(), scope: 'wrong', stars: [1, 2, 3], count: 10 };
   }
-  paint(V.viewReview({ f: filter, list: S.filterForReview(state, filter), polyUnits: polyData ? unitList(polyData).length : 0 }), 'review');
+  paint(V.viewReview({ f: filter, list: S.filterForReview(state, filter), polyUnits: polyData ? unitList(polyData).length : 0, lookUnits: lookData ? L.unitList(lookData).length : 0 }), 'review');
   if (!polyData) loadPoly().then((d) => { if (d) { polyData = d; if (location.hash === '#/review') routeReview(); } });
+  if (!lookData) L.loadLooks().then((d) => { if (d) { lookData = d; if (location.hash === '#/review') routeReview(); } });
+}
+
+// ───────── 形近字練習 ─────────
+async function routeLookList() {
+  lookData = lookData || await L.loadLooks();
+  if (!lookData) { paint(V.viewError('network', '')); return; }
+  paint(V.viewLookList({ list: L.unitList(lookData), scores: state.looks || {} }), 'review');
+}
+
+// 答完的說明要用的詞和意思
+function lookInfo(q) {
+  if (q.type === 'odd') return { word: q.answer, gloss: L.glossOf(lookData, q.char, q.answer) };
+  const word = q.type === 'build' ? L.brief(lookData, q.answer).word : q.word;
+  return { word, gloss: word ? L.glossOf(lookData, q.answer, word) : null };
+}
+
+async function routeLook(unitStr, from) {
+  const unit = Number(unitStr);
+  lookData = lookData || await L.loadLooks();
+  if (!lookData) { paint(V.viewError('network', '')); return; }
+  if (!lp || lp.unit !== unit || (lp.from || null) !== (from || null)) {
+    const qs = L.unitQuestions(lookData, unit);
+    if (!qs.length) { location.replace('#/ll'); return; }
+    lp = { unit, from: from || null, back: from ? `#/w/${enc(from)}` : '#/ll', qs, i: 0, st: { picked: null, step: 0 }, misses: [], saved: false };
+  }
+  if (lp.i >= lp.qs.length) {
+    if (!lp.saved && !lp.retry) {
+      lp.saved = true;
+      S.setLookScore(state, unit, lp.qs.length - lp.misses.length, lp.qs.length);
+      persist();
+    }
+    paint(V.viewLookDone({ lp }));
+    return;
+  }
+  paint(V.viewLook({ lp, info: lookInfo(lp.qs[lp.i]) }));
 }
 
 // ───────── 多音字讀音練習 ─────────
@@ -331,6 +377,16 @@ function routeReviewQ() {
   const word = rs.list[rs.i];
   const skip = () => { rs.i += 1; rs.picked = null; routeReviewQ(); };
   const rec = state.words[word];
+  if (rec && rec.look && !rec.poly) {
+    const ask = (d) => {
+      const q = d && L.reviewQuestion(d, word, rec.look.char, rec.look.unit);
+      if (!q) { skip(); return; }
+      if (!rs.lq || rs.lq.word !== word) rs.lq = q;
+      paint(V.viewReviewLook({ q: rs.lq, rs, info: { word, gloss: L.glossOf(d, q.answer, word) } }));
+    };
+    if (lookData) ask(lookData); else L.loadLooks().then((d) => { lookData = d; if (location.hash === '#/rq' && rs.list[rs.i] === word) ask(d); });
+    return;
+  }
   if (rec && rec.poly) {
     const ask = (d) => {
       const q = d && reviewQuestion(d, rec.poly.char, word, rec.poly.answer);
@@ -370,6 +426,8 @@ const routes = [
   [/^#\/me$/, routeMe],
   [/^#\/pl$/, routePolyList],
   [/^#\/pp\/(\d+)(?:\/(.+))?$/, routePractice],
+  [/^#\/ll$/, routeLookList],
+  [/^#\/lp\/(\d+)(?:\/(.+))?$/, routeLook],
 ];
 
 function render() {
@@ -504,6 +562,50 @@ const actions = {
     }
     render();
   },
+  lpTap(el) {
+    if (!lp || lp.st.step !== 0) return;
+    const q = lp.qs[lp.i];
+    const at = q.text.indexOf(q.word) + q.word.indexOf(q.answer);
+    const k = Number(el.dataset.k);
+    lp.st = { ...lp.st, step: 1, tap: k, found: k === at };
+    render();
+  },
+  lpPick(el) {
+    if (!lp || lp.st.picked != null) return;
+    const q = lp.qs[lp.i];
+    const picked = el.dataset.v;
+    lp.st = { ...lp.st, picked };
+    // 改錯字沒找到錯字的位置也算錯
+    const wrong = picked !== q.answer || (q.type === 'fix' && !lp.st.found);
+    if (wrong) {
+      const word = L.questionWord(lookData, q);
+      lp.misses.push({ q, picked, word });
+      S.recordLookWrong(state, word, q.char, lp.unit);
+      persist();
+    }
+    render();
+  },
+  lpNext() {
+    if (!lp) return;
+    lp.i += 1;
+    lp.st = { picked: null, step: 0 };
+    render();
+  },
+  lpRetry() {
+    if (!lp || !lp.misses.length) return;
+    lp = { ...lp, qs: lp.misses.map((m) => m.q), i: 0, st: { picked: null, step: 0 }, misses: [], retry: true };
+    render();
+  },
+  rlpick(el) {
+    if (!rs || rs.picked || !rs.lq) return;
+    rs.lkPicked = el.dataset.v;
+    const ok = rs.lkPicked === rs.lq.answer;
+    rs.picked = ok ? 'c' : 'w';
+    const w = S.recordReview(state, rs.list[rs.i], ok);
+    rs.results.push({ word: rs.list[rs.i], ok, graduated: w.graduated });
+    persist();
+    render();
+  },
   ppNext() {
     if (!pp) return;
     pp.i += 1;
@@ -520,6 +622,8 @@ const actions = {
     rs.picked = null;
     rs.ppPicked = null;
     rs.pq = null;
+    rs.lkPicked = null;
+    rs.lq = null;
     rs.order = shuffle(['c', 'w']);
     render();
   },

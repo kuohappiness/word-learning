@@ -1,0 +1,56 @@
+{
+  "unit": 20,
+  "page": 23,
+  "chars": {
+    "底": { "radical": "广", "readings": [
+      { "book": "ㄉㄧˇ", "senses": [
+        { "gloss": "東西最下面的部分", "words": ["底部", "徹底"] },
+        { "gloss": "事情的根源、內情", "words": ["謎底"] },
+        { "gloss": "一段時間的最後", "words": ["年底", "月底"] }
+      ]}
+    ]},
+    "抵": { "radical": "手", "readings": [
+      { "book": "ㄉㄧˇ", "senses": [
+        { "gloss": "頂住、撐住", "words": ["抵住"] },
+        { "gloss": "擋住、抗拒", "words": ["抵抗", "抵擋"] },
+        { "gloss": "價值相當，可以互相替換", "words": ["抵用"] },
+        { "gloss": "互相消除", "words": ["抵消"] },
+        { "gloss": "到達", "words": ["抵達"] }
+      ]}
+    ]},
+    "柢": { "radical": "木", "readings": [
+      { "book": "ㄉㄧˇ", "senses": [
+        { "gloss": "樹根，比喻事物的根本", "words": ["根深柢固", "追根究柢"] }
+      ]}
+    ]},
+    "牴": { "radical": "牛", "readings": [
+      { "book": "ㄉㄧˇ", "senses": [
+        { "gloss": "牛羊用角互相頂撞，引申為衝突", "words": ["牴觸"] }
+      ]}
+    ]},
+    "砥": { "radical": "石", "readings": [
+      { "book": "ㄉㄧˇ", "senses": [
+        { "gloss": "細的磨刀石", "words": ["中流砥柱"] },
+        { "gloss": "磨練", "words": ["砥礪"] }
+      ]}
+    ]}
+  },
+  "tip": "右邊都是「氐」，看另一半：「广」的「底」是房子最下面；「扌」的「抵」用手頂住；「木」的「柢」是樹根；「牛」的「牴」是牛用角頂撞；「石」的「砥」是磨刀石。",
+  "skipped": [
+    { "char": "底", "what": "例詞「澈底」", "reason": "辭典以「徹底」為正，改用「徹底」" },
+    { "char": "抵", "what": "例詞「抵著」", "reason": "改用「抵住」" }
+  ],
+  "practice": [
+    { "type": "fill", "char": "抵", "word": "抵達", "text": "火車預計中午抵達花蓮。" },
+    { "type": "fill", "char": "底", "word": "謎底", "text": "猜了好久，終於知道謎底了。" },
+    { "type": "fill", "char": "柢", "word": "根深柢固", "text": "要改掉根深柢固的壞習慣，需要時間。" },
+    { "type": "fill", "char": "牴", "word": "牴觸", "text": "這個建議和活動的目的互相牴觸。" },
+    { "type": "fill", "char": "砥", "word": "砥礪", "text": "同學之間互相砥礪，一起進步。" },
+    { "type": "fill", "char": "抵", "word": "抵用", "text": "這張優惠券可以抵用五十元。" },
+    { "type": "fix", "char": "底", "wrong": "抵", "word": "徹底", "text": "我們把教室徹底打掃了一遍。" },
+    { "type": "fix", "char": "砥", "wrong": "牴", "word": "中流砥柱", "text": "這位工程師是整個團隊的中流砥柱。" },
+    { "type": "idiom", "char": "砥", "word": "中流砥柱", "hint": "在困難中能撐住大局、可以依靠的人" },
+    { "type": "idiom", "char": "底", "word": "釜底抽薪", "hint": "從根本解決問題" },
+    { "type": "idiom", "char": "柢", "word": "追根究柢", "hint": "追查事情的根源" }
+  ]
+}

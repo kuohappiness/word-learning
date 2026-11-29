@@ -145,8 +145,8 @@ function wordHead(entry, settings) {
   return `<section class="card wordhead"><div class="wh-main"><div class="chars">${charHtml}</div>${speakBtn(entry.word, '聽發音', true)}</div>${whole}</section>`;
 }
 
-export function viewCard({ entry, settings, canQuiz = hasQuiz(entry) }) {
-  if (entry.type === 'char') return viewChar({ entry, settings, canQuiz });
+export function viewCard({ entry, settings, canQuiz = hasQuiz(entry), looks = null }) {
+  if (entry.type === 'char') return viewChar({ entry, settings, canQuiz, looks });
   const m = entry.common_mistake;
   return `${backBar('#/')}
   ${wordHead(entry, settings)}
@@ -161,16 +161,17 @@ export function viewCard({ entry, settings, canQuiz = hasQuiz(entry) }) {
 }
 
 // ───────── 字卡 ─────────
-function viewChar({ entry, settings, canQuiz }) {
+// looks：這個字在形近字資料裡的那一組（有的話取代 AI 寫的形近字）
+function viewChar({ entry, settings, canQuiz, looks = null }) {
   const readings = (settings.zhuyin && entry.zhuyin && entry.zhuyin.readings) || [];
   const rw = entry.reading_words || [];
   const single = readings.length === 1 ? `<span class="zy-big">${esc(readings[0].bopomofo)}</span>` : '';
   const multi = readings.length > 1
     ? `<div class="readings">${readings.map((r, i) => `<div class="reading"><span class="zy-big">${esc(r.bopomofo)}</span><span class="muted">${esc((rw[i] || []).join('・'))}</span></div>`).join('')}</div>`
     : '';
-  const looks = (entry.lookalikes || []).filter((l) => l && l.char);
-  const anchor = looks.length >= 2
-    ? `<section class="anchor"><h2>${esc(entry.lookalike_title || '看偏旁，就分得清')}</h2><div class="tiles">${looks.map((l) => `<div class="tile${l.char === entry.word ? ' on' : ''}"><span class="tile-top"><span class="tile-ch">${esc(l.char)}</span>${settings.zhuyin && l.zhuyin ? `<span class="tile-zy">${esc(l.zhuyin)}</span>` : ''}</span><span>${esc(l.part)}</span><span class="muted">${esc(l.hint)}${l.word ? ` → ${esc(l.word)}` : ''}</span></div>`).join('')}</div></section>`
+  const ai = (entry.lookalikes || []).filter((l) => l && l.char);
+  const anchor = looks ? lookAreaHtml(looks, entry.word, settings) : ai.length >= 2
+    ? `<section class="anchor"><h2>${esc(entry.lookalike_title || '看偏旁，就分得清')}</h2><div class="tiles">${ai.map((l) => `<div class="tile${l.char === entry.word ? ' on' : ''}"><span class="tile-top"><span class="tile-ch">${esc(l.char)}</span>${settings.zhuyin && l.zhuyin ? `<span class="tile-zy">${esc(l.zhuyin)}</span>` : ''}</span><span>${esc(l.part)}</span><span class="muted">${esc(l.hint)}${l.word ? ` → ${esc(l.word)}` : ''}</span></div>`).join('')}</div></section>`
     : anchorBlock(entry.anchor);
   const words = entry.common_words || [];
   return `${backBar('#/')}
@@ -179,7 +180,8 @@ function viewChar({ entry, settings, canQuiz }) {
   <div class="card line"><p>${esc(entry.meaning)}</p>${speakBtn(entry.meaning, '朗讀意思')}</div>
   ${words.length ? `<h2 class="sec">常用詞</h2><div class="chips">${words.map((w) => `<a class="chip white" href="#/w/${enc(w)}">${esc(w)}</a>`).join('')}</div>` : ''}
   ${anchor}
-  ${canQuiz ? `<a class="btn primary block" href="#/q1/${enc(entry.word)}">小測驗</a>` : ''}`;
+  ${looks ? `<a class="btn primary block" href="#/lp/${looks.unit}/${enc(entry.word)}">形近字練習</a>` : ''}
+  ${canQuiz ? `<a class="btn ${looks ? 'secondary block tight' : 'primary block'}" href="#/q1/${enc(entry.word)}">小測驗</a>` : ''}`;
 }
 
 // ───────── 小測驗 1/2：用對了嗎 ─────────
@@ -311,12 +313,13 @@ export function viewWrite({ entry, session }) {
 }
 
 // ───────── 錯題複習 ─────────
-export function viewReview({ f, list, polyUnits = 0 }) {
+export function viewReview({ f, list, polyUnits = 0, lookUnits = 0 }) {
   const tog = (act, val, on, label, aria = '') => `<button type="button" class="tog${on ? ' on' : ''}" aria-pressed="${on}" data-act="${act}" data-v="${val}"${aria ? ` aria-label="${aria}"` : ''}>${label}</button>`;
   const n = f.count === 'all' ? list.length : Math.min(list.length, f.count);
   const rows = list.slice(0, 5).map((w) => `<a class="wrow" href="#/w/${enc(w.word)}"><span class="ww">${esc(w.word)}</span><span class="stars" role="img" aria-label="${w.stars || 1} 顆星">${starRow(w.stars || 1, 13)}</span><span class="wd">${esc(w.firstSeen.slice(5).replace('-', '/'))}</span>${w.wrong ? `<span class="cnt">錯 ${w.wrong}</span>` : ''}</a>`).join('');
   return `<h1 class="page">錯題複習</h1>
   ${polyEntry(polyUnits)}
+  ${lookEntry(lookUnits)}
   <div class="card filters">
     <div class="f"><div class="f-t">${icon.calendar}<span>日期區間</span></div>
       <div class="grid2 tight">
@@ -418,17 +421,18 @@ export function polyReadings(ch, poly) {
   return `<h2 class="sec">${poly.readings.length} 個讀音</h2><div class="rlist">${items}</div>`;
 }
 
-// 多音字的字卡：讀音區取代「意思」和「常用詞」；有 AI 寫的形近字就接在後面
-export function viewPolyChar({ ch, poly, entry, settings, canQuiz }) {
-  const looks = ((entry && entry.lookalikes) || []).filter((l) => l && l.char);
-  const anchor = looks.length >= 2
-    ? `<section class="anchor"><h2>${esc(entry.lookalike_title || '看偏旁，就分得清')}</h2><div class="tiles">${looks.map((l) => `<div class="tile${l.char === ch ? ' on' : ''}"><span class="tile-top"><span class="tile-ch">${esc(l.char)}</span>${settings.zhuyin && l.zhuyin ? `<span class="tile-zy">${esc(l.zhuyin)}</span>` : ''}</span><span>${esc(l.part)}</span><span class="muted">${esc(l.hint)}${l.word ? ` → ${esc(l.word)}` : ''}</span></div>`).join('')}</div></section>`
+// 多音字的字卡：讀音區取代「意思」和「常用詞」；形近字區優先用形近字資料，沒有才用 AI 寫的
+export function viewPolyChar({ ch, poly, entry, settings, canQuiz, looks = null }) {
+  const ai = ((entry && entry.lookalikes) || []).filter((l) => l && l.char);
+  const anchor = looks ? lookAreaHtml(looks, ch, settings) : ai.length >= 2
+    ? `<section class="anchor"><h2>${esc(entry.lookalike_title || '看偏旁，就分得清')}</h2><div class="tiles">${ai.map((l) => `<div class="tile${l.char === ch ? ' on' : ''}"><span class="tile-top"><span class="tile-ch">${esc(l.char)}</span>${settings.zhuyin && l.zhuyin ? `<span class="tile-zy">${esc(l.zhuyin)}</span>` : ''}</span><span>${esc(l.part)}</span><span class="muted">${esc(l.hint)}${l.word ? ` → ${esc(l.word)}` : ''}</span></div>`).join('')}</div></section>`
     : '';
   return `${backBar('#/')}
   <section class="card charhead"><span class="bigchar">${esc(ch)}</span></section>
   ${polyReadings(ch, poly)}
   ${anchor}
   <a class="btn primary block" href="#/pp/${poly.unit}/${enc(ch)}">讀音練習</a>
+  ${looks ? `<a class="btn secondary block tight" href="#/lp/${looks.unit}/${enc(ch)}">形近字練習</a>` : ''}
   ${canQuiz && entry ? `<a class="btn secondary block tight" href="#/q1/${enc(ch)}">小測驗</a>` : ''}`;
 }
 
@@ -520,5 +524,144 @@ export function viewReviewPoly({ q, rs }) {
   const last = rs.i === rs.list.length - 1;
   return `${backBar('#/review', '結束複習', `${rs.i + 1} / ${rs.list.length}`)}
   ${practiceQuestion(q, rs.ppPicked, 'rppick')}
+  ${rs.picked ? `<button type="button" class="btn primary block" data-act="rnext">${last ? '看結果' : '下一題'}</button>` : ''}`;
+}
+
+// ───────── 形近字（資料來自 data/lookalikes.json，注音取自辭典） ─────────
+// 字卡的形近字區：整組列出，每格是字、讀音、第一個意思、第一個例詞；下面接分辨方法
+export function lookAreaHtml(area, ch, settings) {
+  const tiles = area.tiles.map((t) => {
+    const on = t.char === ch;
+    const inner = `<span class="tile-top"><span class="tile-ch">${esc(t.char)}</span>${settings.zhuyin && t.zhuyin ? `<span class="tile-zy">${esc(t.zhuyin)}</span>` : ''}</span>${t.gloss ? `<span>${esc(t.gloss)}</span>` : ''}${t.word ? `<span class="muted">${esc(t.word)}</span>` : ''}`;
+    return on
+      ? `<div class="tile on" aria-current="true">${inner}</div>`
+      : `<a class="tile" href="#/w/${enc(t.char)}">${inner}</a>`;
+  }).join('');
+  return `<section class="anchor"><h2>形近字</h2><div class="tiles">${tiles}</div>${area.tip ? `<p class="tip"><b>分辨方法</b>　${esc(area.tip)}</p>` : ''}</section>`;
+}
+
+const LOOK_TITLE = {
+  fill: '選出正確的字', idiom: '詞語填字', fix: '找出錯字，再改正',
+  odd: '哪一個用的字和其他三個不同？', build: '這兩個部件組成哪個字？', review: '選出正確的字',
+};
+
+// 把詞裡要考的那個字換成空格
+function blankIn(text, word, ch, fill) {
+  const i = text.indexOf(word);
+  const j = i + word.indexOf(ch);
+  return `${esc(text.slice(0, j))}<span class="blank">${fill ? esc(fill) : '&nbsp;'}</span>${esc(text.slice(j + ch.length))}`;
+}
+
+function charChoices(q, picked, act) {
+  const done = picked != null;
+  const n = q.options.length;
+  const cols = n === 2 || n === 4 ? '' : ' c3';
+  return `<div class="zopts${cols}">${q.options.map((o) => {
+    let cls = 'zo chx';
+    let mk = '';
+    if (done) {
+      if (o === q.answer) { cls += ' right'; mk = `<span class="mk">${icon.check}</span><span class="sr">正確答案：</span>`; }
+      else if (o === picked) { cls += ' wrong'; mk = `<span class="mk">${icon.x}</span><span class="sr">你選的：</span>`; }
+      else cls += ' dim';
+      return `<div class="${cls}">${mk}<span>${esc(o)}</span></div>`;
+    }
+    return `<button type="button" class="${cls}" data-act="${act}" data-v="${esc(o)}">${esc(o)}</button>`;
+  }).join('')}</div>`;
+}
+
+// 答完的說明：「詞」的「字」：意思，加上朗讀鍵
+function lookFeedback(q, st, info) {
+  const picked = st.picked;
+  // 改錯字要先找對錯字的位置，才算答對
+  const ok = picked === q.answer && (q.type !== 'fix' || st.found);
+  const head = ok ? '<strong class="hl">答對了。</strong>' : '<strong class="bad">再想想。</strong>';
+  if (q.type === 'odd') {
+    return `<div class="fbrow"><p class="fb">${head}「${esc(q.answer)}」用的是「${esc(q.char)}」，其他三個用「${esc(q.other)}」。</p>${speakBtn(q.answer, `聽「${q.answer}」`)}</div>`;
+  }
+  const word = info.word;
+  const lead = q.type === 'fix' ? `「${esc(q.wrong)}」要改成「${esc(q.answer)}」。` : (ok ? '' : `應該是「${esc(q.answer)}」。`);
+  const g = info.gloss;
+  return `<div class="fbrow"><p class="fb">${head}${lead}${word ? `「${esc(word)}」的「${esc(q.answer)}」${g ? `：${esc(g)}` : ''}。` : ''}</p>${word ? speakBtn(word, `聽「${word}」`) : ''}</div>`;
+}
+
+// 一題形近字題。st = { picked, step, tap, found }；改錯字先點錯字（step 0），再選正確的字（step 1）
+// info = { word, gloss }：答完要說明的詞和意思（由呼叫端從資料查好）
+export function lookQuestion(q, st, info, acts = { pick: 'lpPick', tap: 'lpTap' }) {
+  const picked = st.picked;
+  const done = picked != null;
+  let body = '';
+  if (q.type === 'fill') {
+    body = `<div class="card"><p class="qsent">${blankIn(q.text, q.word, q.answer, done ? q.answer : null)}</p></div>${charChoices(q, picked, acts.pick)}`;
+  } else if (q.type === 'idiom' || q.type === 'review') {
+    body = `<div class="qbig">${blankIn(q.word, q.word, q.answer, done ? q.answer : null)}</div>${q.hint ? `<p class="qhint center">${esc(q.hint)}</p>` : ''}${charChoices(q, picked, acts.pick)}`;
+  } else if (q.type === 'build') {
+    body = `<div class="qparts">${q.parts.map((p) => `<span>${esc(p)}</span>`).join('<span class="op">＋</span>')}</div>${charChoices(q, picked, acts.pick)}`;
+  } else if (q.type === 'odd') {
+    body = `<div class="zopts">${q.items.map((it) => {
+      let cls = 'zo word';
+      let mk = '';
+      if (done) {
+        if (it.word === q.answer) { cls += ' right'; mk = `<span class="mk">${icon.check}</span><span class="sr">正確答案：</span>`; }
+        else if (it.word === picked) { cls += ' wrong'; mk = `<span class="mk">${icon.x}</span><span class="sr">你選的：</span>`; }
+        else cls += ' dim';
+        return `<div class="${cls}">${mk}<span>${esc(it.word)}</span><span class="z2">${esc(it.char)}</span></div>`;
+      }
+      const i = it.word.indexOf(it.char);
+      const shown = `${esc(it.word.slice(0, i))}<span class="oz">「${esc(it.zhuyin || '')}」</span>${esc(it.word.slice(i + it.char.length))}`;
+      return `<button type="button" class="${cls}" data-act="${acts.pick}" data-v="${esc(it.word)}" aria-label="${esc(it.word.slice(0, i))}（${esc(it.zhuyin || '')}）${esc(it.word.slice(i + it.char.length))}"><span>${shown}</span></button>`;
+    }).join('')}</div>`;
+  } else if (q.type === 'fix') {
+    const at = q.text.indexOf(q.word) + q.word.indexOf(q.answer);
+    const sent = [...q.shown].map((c, k) => {
+      if (done && k === at) return `<span class="fixed">${esc(q.answer)}</span>`;
+      if (/[，。、！？「」：；（）]/.test(c)) return `<span>${esc(c)}</span>`;
+      let cls = '';
+      if (st.step >= 1 && k === at) cls = st.found ? 'hit' : 'was';
+      if (st.step >= 1 && !st.found && k === st.tap) cls = 'miss';
+      return st.step >= 1
+        ? `<span class="${cls}">${esc(c)}</span>`
+        : `<button type="button" data-act="${acts.tap}" data-k="${k}">${esc(c)}</button>`;
+    }).join('');
+    body = `<div class="card"><p class="fixs">${sent}</p></div>${st.step >= 1 ? `<p class="qhint">${st.found ? '找到了。' : '錯字在這裡。'}「${esc(q.wrong)}」應該改成哪個字？</p>${charChoices(q, picked, acts.pick)}` : '<p class="qhint">句子裡有一個錯字，點它一下。</p>'}`;
+  }
+  return `<h1 class="title">${esc(LOOK_TITLE[q.type])}</h1>${body}${done ? lookFeedback(q, st, info) : ''}`;
+}
+
+export function viewLook({ lp, info }) {
+  const st = lp.st;
+  const last = lp.i === lp.qs.length - 1;
+  return `${backBar(lp.back, '結束練習', `${lp.i + 1} / ${lp.qs.length}`)}
+  ${lookQuestion(lp.qs[lp.i], st, info)}
+  ${st.picked != null ? `<button type="button" class="btn primary block" data-act="lpNext">${last ? '看結果' : '下一題'}</button>` : ''}`;
+}
+
+export function viewLookDone({ lp }) {
+  const n = lp.qs.length - lp.misses.length;
+  const rows = lp.misses.map((m) => {
+    const mark = m.q.type === 'odd' ? `用「${esc(m.q.char)}」` : `${m.picked && m.picked !== m.q.answer ? `<s>${esc(m.picked)}</s>` : ''}${esc(m.q.answer)}`;
+    return `<div class="mrow"><span class="mw">${esc(m.word)}</span><span class="mz">${mark}</span>${speakBtn(m.word, `聽「${m.word}」`)}</div>`;
+  }).join('');
+  const back = lp.from ? ['回到字卡', `#/w/${enc(lp.from)}`] : ['回到列表', '#/ll'];
+  return `${backBar(lp.back, back[0])}
+  <div class="done-head">${mascot(lp.misses.length ? 'book' : 'plain', 72)}<div><h1>這一組練完了</h1><p>答對 <span class="hl score">${n} / ${lp.qs.length}</span></p></div></div>
+  ${lp.misses.length ? `<h2 class="sec">再看一次答錯的</h2>${rows}<p class="muted small">這些詞已經加進錯題本。</p>` : '<p>全部答對，這一組的字你都分得清了。</p>'}
+  ${lp.misses.length ? '<button type="button" class="btn primary block" data-act="lpRetry">錯的再練一次</button>' : ''}
+  <a class="btn ${lp.misses.length ? 'secondary block tight' : 'primary block'}" href="${back[1]}">${back[0]}</a>`;
+}
+
+export function viewLookList({ list, scores }) {
+  const rows = list.map((u) => {
+    const s = scores[u.unit];
+    return `<a class="urow" href="#/lp/${u.unit}"><span class="un">${u.unit}</span><span class="uc">${u.chars.map(esc).join('')}</span><span class="us${s ? ' ok' : ''}">${s ? `${s.ok} / ${s.n}` : `${u.n} 題`}</span></a>`;
+  }).join('');
+  return `${backBar('#/review')}<h1 class="page">形近字練習</h1>${rows}`;
+}
+
+export const lookEntry = (n) => `<a class="entry tight" href="#/ll"><span class="et">形近字練習</span>${n ? `<span class="es">${n} 組</span>` : ''}${arrowRight}</a>`;
+
+export function viewReviewLook({ q, rs, info }) {
+  const last = rs.i === rs.list.length - 1;
+  return `${backBar('#/review', '結束複習', `${rs.i + 1} / ${rs.list.length}`)}
+  ${lookQuestion(q, { picked: rs.lkPicked }, info, { pick: 'rlpick', tap: 'rlpick' })}
   ${rs.picked ? `<button type="button" class="btn primary block" data-act="rnext">${last ? '看結果' : '下一題'}</button>` : ''}`;
 }
