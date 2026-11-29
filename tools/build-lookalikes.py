@@ -88,7 +88,7 @@ def build(D, units):
                 B = g['book']
                 rg = {'book': B, 'in_dict': B in dict_bs, 'senses': [],
                       'dict_defs': next((r['defs'] for r in dr if r['b'] == B), [])}
-                derived, app_senses = set(), []
+                derived, app_senses, attested = set(), [], 0
                 for s in g['senses']:
                     rs = {'gloss': s['gloss'], 'note': s.get('note'), 'words': []}
                     app_words = []
@@ -105,6 +105,8 @@ def build(D, units):
                             issue(u, '辭典查不到', ch, f'「{w}」：{how}')
                         if how == '單一讀音':
                             st = 'phrase' if st != 'conflict' else st
+                        if st in ('ok', 'neutral') and full:
+                            attested += 1
                         rs['words'].append({'w': w, 'zhuyin': full, 'status': st})
                         if st != 'conflict':
                             app_words.append({'w': w, 'zhuyin': full})
@@ -119,9 +121,13 @@ def build(D, units):
                     shown = B
                 elif len(derived) == 1:
                     shown = derived.pop()
+                elif not derived and attested:
+                    shown = B  # 單字條目沒列這個音（例如「台」只寫「臺的異體字」），但辭典詞條讀這個音
                 else:
                     shown = None
-                if not rg['in_dict']:
+                if not rg['in_dict'] and shown == B:
+                    issue(u, '讀音提醒', ch, f'辭典「{ch}」字條沒列 {B}，例詞在辭典讀 {B}，App 照例詞顯示')
+                elif not rg['in_dict']:
                     issue(u, '讀音不在辭典', ch, f'書上讀音 {B} 不在辭典「{ch}」字的讀音裡（辭典：{"、".join(dict_bs) or "無"}）'
                           + (f'；App 改顯示 {shown}' if shown else '；App 不顯示注音'))
                 rg['shown'] = shown
