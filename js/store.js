@@ -14,11 +14,21 @@ export const AGES = [
   { id: '15-16', label: '15–16 歲', sub: '高中' },
 ];
 
-// 目前畫好 3 張；說明書暫定總共 30 張，之後再補。
+// 目前畫好 13 張；說明書暫定總共 30 張，之後再補。
 export const STICKERS = [
   { id: 'snail', name: '兜風糰糰', caption: '糰糰開心到騎蝸牛去兜風了' },
   { id: 'egg', name: '荷包蛋糰糰', caption: '糰糰開心到頭上煎了一顆荷包蛋' },
   { id: 'surf', name: '衝浪糰糰', caption: '糰糰踩著吐司去衝浪了' },
+  { id: 'cloud', name: '午睡糰糰', caption: '糰糰躺在雲朵上睡了一個好覺' },
+  { id: 'mushroom', name: '香菇傘糰糰', caption: '糰糰撐著一朵香菇在雨中散步' },
+  { id: 'orange', name: '柳丁船糰糰', caption: '糰糰坐在半顆柳丁裡划船' },
+  { id: 'moon', name: '釣星星糰糰', caption: '糰糰坐在月亮上釣星星' },
+  { id: 'pencil', name: '鉛筆飛行糰糰', caption: '糰糰騎著鉛筆飛過天空' },
+  { id: 'tent', name: '露營糰糰', caption: '糰糰把課本搭成帳篷去露營了' },
+  { id: 'teacup', name: '泡澡糰糰', caption: '糰糰跳進茶杯裡泡熱水澡' },
+  { id: 'eraser', name: '滑板糰糰', caption: '糰糰把橡皮擦當滑板溜出去了' },
+  { id: 'snow', name: '雪人糰糰', caption: '糰糰幫自己堆了一個雪人分身' },
+  { id: 'leaf', name: '滑翔糰糰', caption: '糰糰抓著一片落葉乘風滑翔' },
 ];
 export const STICKER_TOTAL = 30;
 

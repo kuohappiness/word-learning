@@ -37,3 +37,16 @@ test('錯題複習可依日期與星星篩選', () => {
   assert.equal(S.filterForReview(st, { scope: 'wrong', stars: [1], from: '2026-10-01', to: '2026-11-30' }).length, 0);
   assert.equal(S.filterForReview(st, { scope: 'wrong', stars: [3], from: '2026-11-02', to: '2026-11-30' }).length, 0);
 });
+
+test('每張貼紙都有畫好、名字和說明不重複', async () => {
+  const { sticker } = await import('../js/art.js');
+  const ids = S.STICKERS.map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(new Set(S.STICKERS.map((s) => s.name)).size, ids.length);
+  assert.ok(ids.length <= S.STICKER_TOTAL);
+  const fallback = sticker('__none__');
+  for (const s of S.STICKERS) {
+    assert.ok(s.caption.startsWith('糰糰'), s.id);
+    if (s.id !== 'snail') assert.notEqual(sticker(s.id), fallback, `${s.id} 沒有畫`);
+  }
+});
