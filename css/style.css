@@ -407,3 +407,23 @@ button.zo { cursor: pointer; }
 .urow .uc { flex: 1; font-size: 1.25rem; letter-spacing: .35em; }
 .urow .us { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .urow .us.ok { color: var(--pri-dk); font-weight: 700; }
+
+/* 形近字 */
+a.tile { color: var(--text); text-decoration: none; }
+.tip { margin: .75rem 0 0; font-size: .9375rem; line-height: 1.7; }
+.tip b { color: var(--anchor-t); }
+.entry.tight { margin-top: .5rem; }
+.zo.chx { font-size: 2rem; letter-spacing: 0; min-height: 4.25rem; }
+.qhint { margin: .9rem 0 0; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.blank { display: inline-block; min-width: 1.6em; border-bottom: 2.5px solid var(--pri); text-align: center; color: var(--pri); font-weight: 700; }
+.qbig { display: flex; justify-content: center; align-items: center; margin-top: 1.25rem; font-size: 2.75rem; line-height: 1.25; }
+.qbig .blank { min-width: 1.2em; }
+.qparts { display: flex; justify-content: center; align-items: center; gap: .6rem; margin-top: 1.5rem; font-size: 2.75rem; }
+.qparts .op { font-size: 1.75rem; color: var(--muted); }
+.fixs { margin: 0; font-size: 1.3125rem; line-height: 2.1; }
+.fixs button { font: inherit; background: none; border: 0; padding: 0 .06em; margin: 0; color: var(--text); cursor: pointer; border-radius: .3rem; min-width: 1.1em; }
+.fixs .hit { color: var(--bad); text-decoration: line-through 2.5px; }
+.fixs .miss { background: var(--bad-bg); color: var(--bad); }
+.fixs .was { color: var(--bad); text-decoration: underline 2.5px; text-underline-offset: 6px; }
+.fixs .fixed { color: var(--pri); font-weight: 700; }
+.zo .oz { color: var(--pri-dk); font-size: .9375rem; letter-spacing: .02em; }
