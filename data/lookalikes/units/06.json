@@ -1,0 +1,65 @@
+{
+  "unit": 6,
+  "page": 9,
+  "chars": {
+    "波": { "radical": "水", "readings": [
+      { "book": "ㄅㄛ", "senses": [
+        { "gloss": "水面一起一伏的樣子", "words": ["水波", "波浪"] },
+        { "gloss": "辛苦地到處跑", "words": ["奔波"] }
+      ]}
+    ]},
+    "披": { "radical": "手", "readings": [
+      { "book": "ㄆㄧ", "senses": [
+        { "gloss": "把衣物搭在肩背上", "words": ["披風", "披肩"] },
+        { "gloss": "散開", "words": ["披頭散髮"] }
+      ]}
+    ]},
+    "頗": { "radical": "頁", "readings": [
+      { "book": "ㄆㄛ", "senses": [
+        { "gloss": "不公正、偏向一邊", "words": ["偏頗"] }
+      ]},
+      { "book": "ㄆㄛˇ", "senses": [
+        { "gloss": "很、非常", "words": ["頗有", "頗佳"] }
+      ]}
+    ]},
+    "破": { "radical": "石", "readings": [
+      { "book": "ㄆㄛˋ", "senses": [
+        { "gloss": "碎裂、弄壞", "words": ["破壞", "破碎"] },
+        { "gloss": "不完整的、舊的", "words": ["破舊"] },
+        { "gloss": "花錢", "words": ["破費"] },
+        { "gloss": "看穿、說穿", "words": ["識破", "說破"] }
+      ]}
+    ]},
+    "疲": { "radical": "疒", "readings": [
+      { "book": "ㄆㄧˊ", "senses": [
+        { "gloss": "厭倦", "words": ["樂此不疲"] },
+        { "gloss": "勞累", "words": ["疲勞", "疲倦"] }
+      ]}
+    ]}
+  },
+  "tip": "右邊都是「皮」，看左邊：「氵」的「波」是水波；「扌」的「披」是用手把衣服搭在身上；「頁」本來指頭，「頗」原本是頭歪向一邊，所以有不公正的意思；「石」的「破」本來指石頭碎裂；「疒」的「疲」和身體勞累有關。",
+  "related": [
+    { "char": "皮", "word": "皮膚" },
+    { "char": "彼", "word": "彼此" },
+    { "char": "坡", "word": "山坡" }
+  ],
+  "skipped": [
+    { "char": "頗", "book": "ㄆㄛˇ", "what": "讀音", "reason": "書上全字標 ㄆㄛˇ；辭典「偏頗」讀 ㄆㄛ，以辭典為主，分成兩個讀音" },
+    { "char": "頗", "what": "例詞「頗多」", "reason": "辭典沒收，改用「頗有」「頗佳」" }
+  ],
+  "practice": [
+    { "type": "fill", "char": "疲", "word": "疲倦", "text": "跑完大隊接力，大家都覺得很疲倦。" },
+    { "type": "fill", "char": "披", "word": "披風", "text": "弟弟在話劇裡穿上紅色披風，演一位國王。" },
+    { "type": "fill", "char": "波", "word": "奔波", "text": "爸爸為了工作到處奔波，週末才有空陪我們。" },
+    { "type": "fill", "char": "破", "word": "破壞", "text": "愛護公園，不要破壞花草樹木。" },
+    { "type": "fill", "char": "頗", "word": "偏頗", "text": "只聽一個人的說法，判斷容易偏頗。" },
+    { "type": "fill", "char": "頗", "word": "頗有", "text": "這本小說頗有意思，我一個晚上就看完了。" },
+    { "type": "idiom", "char": "頗", "word": "頗為可觀", "hint": "很值得一看，數量或成果很不錯" },
+    { "type": "build", "char": "疲", "parts": ["疒", "皮"] },
+    { "type": "build", "char": "波", "parts": ["水", "皮"] },
+    { "type": "build", "char": "披", "parts": ["手", "皮"] },
+    { "type": "build", "char": "破", "parts": ["石", "皮"] },
+    { "type": "idiom", "char": "披", "word": "披頭散髮", "hint": "頭髮散亂，樣子不整齊" },
+    { "type": "idiom", "char": "疲", "word": "樂此不疲", "hint": "很喜歡做某件事，一點也不覺得累" }
+  ]
+}
