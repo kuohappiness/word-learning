@@ -360,7 +360,8 @@ export function viewMe({ state, mode }) {
     const cur = l.lv === lv.cur.lv;
     const done = l.lv < lv.cur.lv;
     const dot = done ? `<span class="dot done">${icon.check}</span>` : cur ? `<span class="dot cur">${l.lv}</span>` : `<span class="dot">${icon.lock}</span>`;
-    const right = cur ? `目前・${l.need} 個` : l.need === 0 ? '起點' : `${l.need} 個`;
+    // 目前這一列顯示已學會數（和上方等級卡同步）；其他列是門檻，寫「滿 N 個」免得被看成目前數量
+    const right = cur ? `目前 ${count} 個` : l.need === 0 ? '起點' : `滿 ${l.need} 個`;
     return `<div class="lrow${cur ? ' cur' : ''}${!done && !cur ? ' locked' : ''}">${dot}<span class="lname">Lv.${l.lv} ${esc(l.name)}</span><span class="lright">${right}</span></div>`;
   }).join('');
   const owned = STICKERS.filter((s) => state.stickers[s.id]);
