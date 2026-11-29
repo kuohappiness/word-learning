@@ -32,6 +32,14 @@ export const STICKERS = [
 ];
 export const STICKER_TOTAL = 30;
 
+// 挑戰貼紙：只有延伸挑戰達標才拿得到（另一個系列，外圈是藍色）。目前畫好 3 張，暫定共 10 張。
+export const CHALLENGE_STICKERS = [
+  { id: 'explore', name: '探險糰糰' },
+  { id: 'climb', name: '登頂糰糰' },
+  { id: 'map', name: '尋寶糰糰' },
+];
+export const CHALLENGE_TOTAL = 10;
+
 // 同一個字詞在複習中答對幾次就畢業
 export const GRADUATE_AFTER = 2;
 
@@ -75,6 +83,7 @@ function defaults() {
     stickers: {},
     poly: {},
     looks: {},
+    chal: {},
   };
 }
 
@@ -89,6 +98,7 @@ export function load() {
         stickers: raw.stickers || {},
         poly: raw.poly || {},
         looks: raw.looks || {},
+        chal: raw.chal || {},
       };
     }
   } catch { /* 資料壞掉就從頭開始 */ }
@@ -228,8 +238,30 @@ export function awardSticker(state, rand = Math.random) {
   return s;
 }
 
+// 延伸挑戰：一組練習答對八成以上算達標（例如 12 題對 10 題）
+export const challengeKey = (kind, unit) => `${kind}:${unit}`;
+export function challengePassed(ok, n) {
+  return n > 0 && ok * 5 >= n * 4;
+}
+
+// 延伸挑戰達標：每一組只給一次挑戰貼紙，先給還沒拿過的。已經給過就回傳 null
+export function awardChallenge(state, key, rand = Math.random) {
+  if (!state.chal) state.chal = {};
+  if (state.chal[key]) return null;
+  const fresh = CHALLENGE_STICKERS.filter((s) => !state.stickers[s.id]);
+  const pool = fresh.length ? fresh : CHALLENGE_STICKERS;
+  const s = pool[Math.floor(rand() * pool.length)];
+  state.stickers[s.id] = (state.stickers[s.id] || 0) + 1;
+  state.chal[key] = s.id;
+  return s;
+}
+
+export function challengeOwned(state) {
+  return CHALLENGE_STICKERS.filter((s) => state.stickers[s.id]);
+}
+
 export function stickerById(id) {
-  return STICKERS.find((s) => s.id === id) || STICKERS[0];
+  return STICKERS.find((s) => s.id === id) || CHALLENGE_STICKERS.find((s) => s.id === id) || STICKERS[0];
 }
 
 // 查過的字詞內容存在本機，第二次打開不用再連網

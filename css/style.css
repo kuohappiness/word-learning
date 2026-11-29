@@ -427,3 +427,21 @@ a.tile { color: var(--text); text-decoration: none; }
 .fixs .was { color: var(--bad); text-decoration: underline 2.5px; text-underline-offset: 6px; }
 .fixs .fixed { color: var(--pri); font-weight: 700; }
 .zo .oz { color: var(--pri-dk); font-size: .9375rem; letter-spacing: .02em; }
+
+/* 延伸挑戰：詞語卡最下面，詞裡有整理好練習的字，一字一格，點了打開字卡 */
+.xsec { margin-top: 1.5rem; }
+.xsub { margin: .25rem 0 0; }
+.xtiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .6rem; }
+.xtile { position: relative; background: var(--card); border: 1.5px solid var(--card); border-radius: .875rem; padding: .6rem .75rem; min-height: 4.5rem; display: flex; flex-direction: column; gap: .15rem; color: var(--text); text-decoration: none; }
+.xtile .tile-ch { font-size: 2.25rem; }
+.xdone { position: absolute; top: .55rem; right: .6rem; display: inline-flex; align-items: center; gap: .2rem; font-size: .75rem; color: var(--pri-dk); }
+.xdone svg { width: .875rem; height: .875rem; color: var(--pri); }
+/* 延伸挑戰練完的獎勵 */
+.reward { display: flex; align-items: center; gap: 1rem; background: var(--sky); border-radius: 1.125rem; padding: 1rem; margin-top: 1rem; }
+.reward svg { flex-shrink: 0; }
+.reward .rt { margin: 0; font-size: .8125rem; font-weight: 700; color: var(--sky-t); }
+.reward .rn { margin: .2rem 0 0; font-size: 1.125rem; font-weight: 700; }
+.reward .muted { margin: .2rem 0 0; }
+.reward-hint { background: var(--card); border-radius: 1.125rem; padding: .875rem 1rem; margin: 1rem 0 0; line-height: 1.7; }
+.xk { color: var(--pri-dk); }
+.xk svg { width: .75rem; height: .75rem; color: var(--pri); margin-right: .1rem; vertical-align: -1px; }

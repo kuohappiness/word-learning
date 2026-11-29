@@ -217,12 +217,46 @@ async function withLooks(word) {
   return lookData ? L.lookArea(lookData, word) : null;
 }
 
-function routePolyChar(ch, poly, looks = null) {
+// 延伸挑戰：詞裡哪些字有整理好的練習（多音字讀音練習、形近字練習）
+async function extItems(word) {
+  const chars = [...word];
+  if (chars.length < 2) return [];
+  [polyData, lookData] = await Promise.all([polyData || loadPoly(), lookData || L.loadLooks()]);
+  const seen = new Set();
+  const out = [];
+  chars.forEach((ch, index) => {
+    if (seen.has(ch)) return;
+    seen.add(ch);
+    const units = {};
+    const p = polyChar(polyData, ch);
+    if (p && unitQuestions(polyData, p.unit).length) units.poly = p.unit;
+    const l = lookData && L.lookUnit(lookData, ch);
+    if (l && L.unitQuestions(lookData, l.unit).length) units.look = l.unit;
+    const kinds = Object.keys(units);
+    if (!kinds.length) return;
+    const doneKinds = kinds.filter((k) => state.chal && state.chal[S.challengeKey(k, units[k])]);
+    out.push({ char: ch, index, kinds, doneKinds, done: doneKinds.length === kinds.length });
+  });
+  return out;
+}
+
+// 練完時檢查延伸挑戰：從詞語卡進來的才算。答錯的再練一次後，用整組的總題數重新算
+function checkChallenge(run, kind) {
+  if (!run.ext || run.chal && (run.chal.got || run.chal.had)) return;
+  const ok = run.total - run.misses.length;
+  if (!S.challengePassed(ok, run.total)) { run.chal = { passed: false }; return; }
+  const key = S.challengeKey(kind, run.unit);
+  const s = S.awardChallenge(state, key);
+  persist();
+  run.chal = s ? { got: s.id, owned: S.challengeOwned(state).length } : { had: true };
+}
+
+function routePolyChar(ch, poly, looks = null, from = null) {
   const age = state.settings.age;
   const myHash = location.hash;
   const draw = (entry) => {
     if (location.hash !== myHash) return;
-    paint(V.viewPolyChar({ ch, poly, entry, looks, settings: state.settings, canQuiz: !!entry && (hasQuiz(entry) || canMakeQuiz()) }), 'home');
+    paint(V.viewPolyChar({ ch, poly, entry, looks, from, settings: state.settings, canQuiz: !!entry && (hasQuiz(entry) || canMakeQuiz()) }), 'home');
   };
   const cached = (current && current.word === ch && current.age === age) ? current : dropSentencesWithoutWord(S.entryGet(ch, age));
   S.touchWord(state, ch, 'char');
@@ -241,14 +275,18 @@ function routePolyChar(ch, poly, looks = null) {
     .catch(() => {}); // 連不上 AI 也沒關係，讀音區已經完整
 }
 
-async function routeCard(word) {
+// from：從哪個詞語卡的延伸挑戰點進來（字卡的返回鍵回到那個詞）
+async function routeCard(word, from = null) {
   const [poly, looks] = await Promise.all([withPoly(word), withLooks(word)]);
-  if (poly) { routePolyChar(word, poly, looks); return; }
-  withEntry(word, (entry) => {
+  if (poly) { routePolyChar(word, poly, looks, from); return; }
+  const myHash = location.hash;
+  withEntry(word, async (entry) => {
     if (!WORD_TYPES.includes(entry.type)) { paint(V.viewNotWord(entry, word)); return; }
     S.touchWord(state, entry.word, entry.type);
     persist();
-    paint(V.viewCard({ entry, looks: entry.type === 'char' ? looks : null, settings: state.settings, canQuiz: hasQuiz(entry) || canMakeQuiz() }));
+    const ext = entry.type === 'char' ? [] : await extItems(entry.word).catch(() => []);
+    if (location.hash !== myHash) return;
+    paint(V.viewCard({ entry, ext, from, looks: entry.type === 'char' ? looks : null, settings: state.settings, canQuiz: hasQuiz(entry) || canMakeQuiz() }));
   });
 }
 
@@ -322,14 +360,15 @@ function lookInfo(q) {
   return { word, gloss: word ? L.glossOf(lookData, q.answer, word) : null };
 }
 
-async function routeLook(unitStr, from) {
+async function routeLook(unitStr, from, ext = null) {
   const unit = Number(unitStr);
   lookData = lookData || await L.loadLooks();
   if (!lookData) { paint(V.viewError('network', '')); return; }
-  if (!lp || lp.unit !== unit || (lp.from || null) !== (from || null)) {
+  if (!lp || lp.unit !== unit || (lp.from || null) !== (from || null) || (lp.ext || null) !== (ext || null)) {
     const qs = L.unitQuestions(lookData, unit);
     if (!qs.length) { location.replace('#/ll'); return; }
-    lp = { unit, from: from || null, back: from ? `#/w/${enc(from)}` : '#/ll', qs, i: 0, st: { picked: null, step: 0 }, misses: [], saved: false };
+    const back = from ? `#/w/${enc(from)}${ext ? `/${enc(ext)}` : ''}` : '#/ll';
+    lp = { unit, from: from || null, ext: ext || null, back, qs, total: qs.length, i: 0, st: { picked: null, step: 0 }, misses: [], saved: false };
   }
   if (lp.i >= lp.qs.length) {
     if (!lp.saved && !lp.retry) {
@@ -337,6 +376,7 @@ async function routeLook(unitStr, from) {
       S.setLookScore(state, unit, lp.qs.length - lp.misses.length, lp.qs.length);
       persist();
     }
+    checkChallenge(lp, 'look');
     paint(V.viewLookDone({ lp }));
     return;
   }
@@ -350,14 +390,15 @@ async function routePolyList() {
   paint(V.viewPolyList({ list: unitList(polyData), scores: state.poly || {} }), 'review');
 }
 
-async function routePractice(unitStr, from) {
+async function routePractice(unitStr, from, ext = null) {
   const unit = Number(unitStr);
   polyData = polyData || await loadPoly();
   if (!polyData) { paint(V.viewError('network', '')); return; }
-  if (!pp || pp.unit !== unit || (pp.from || null) !== (from || null)) {
+  if (!pp || pp.unit !== unit || (pp.from || null) !== (from || null) || (pp.ext || null) !== (ext || null)) {
     const qs = unitQuestions(polyData, unit);
     if (!qs.length) { location.replace('#/pl'); return; }
-    pp = { unit, from: from || null, back: from ? `#/w/${enc(from)}` : '#/pl', qs, i: 0, picked: null, misses: [], saved: false };
+    const back = from ? `#/w/${enc(from)}${ext ? `/${enc(ext)}` : ''}` : '#/pl';
+    pp = { unit, from: from || null, ext: ext || null, back, qs, total: qs.length, i: 0, picked: null, misses: [], saved: false };
   }
   if (pp.i >= pp.qs.length) {
     if (!pp.saved && !pp.retry) {
@@ -365,6 +406,7 @@ async function routePractice(unitStr, from) {
       S.setPolyScore(state, unit, pp.qs.length - pp.misses.length, pp.qs.length);
       persist();
     }
+    checkChallenge(pp, 'poly');
     paint(V.viewPracticeDone({ pp }));
     return;
   }
@@ -415,7 +457,7 @@ function routeMe() {
 const routes = [
   [/^#\/?$/, routeHome],
   [/^#\/setup$/, routeSetup],
-  [/^#\/w\/(.+)$/, routeCard],
+  [/^#\/w\/([^/]+)(?:\/([^/]+))?$/, routeCard],
   [/^#\/q1\/(.+)$/, routeQ1],
   [/^#\/q2\/(.+)$/, routeQ2],
   [/^#\/ok\/(.+)$/, routeOk],
@@ -425,9 +467,9 @@ const routes = [
   [/^#\/rq$/, routeReviewQ],
   [/^#\/me$/, routeMe],
   [/^#\/pl$/, routePolyList],
-  [/^#\/pp\/(\d+)(?:\/(.+))?$/, routePractice],
+  [/^#\/pp\/(\d+)(?:\/([^/]+)(?:\/([^/]+))?)?$/, routePractice],
   [/^#\/ll$/, routeLookList],
-  [/^#\/lp\/(\d+)(?:\/(.+))?$/, routeLook],
+  [/^#\/lp\/(\d+)(?:\/([^/]+)(?:\/([^/]+))?)?$/, routeLook],
 ];
 
 function render() {

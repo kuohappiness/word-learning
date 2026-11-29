@@ -2,7 +2,7 @@
 import { mascot, sticker, illustration, icon, confetti, starRow } from './art.js';
 import {
   LEVELS, AGES, STICKERS, STICKER_TOTAL, GRADUATE_AFTER,
-  levelInfo, learnedCount, stickerById,
+  levelInfo, learnedCount, stickerById, CHALLENGE_STICKERS, CHALLENGE_TOTAL,
 } from './store.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
@@ -145,8 +145,8 @@ function wordHead(entry, settings) {
   return `<section class="card wordhead"><div class="wh-main"><div class="chars">${charHtml}</div>${speakBtn(entry.word, '聽發音', true)}</div>${whole}</section>`;
 }
 
-export function viewCard({ entry, settings, canQuiz = hasQuiz(entry), looks = null }) {
-  if (entry.type === 'char') return viewChar({ entry, settings, canQuiz, looks });
+export function viewCard({ entry, settings, canQuiz = hasQuiz(entry), looks = null, ext = [], from = null }) {
+  if (entry.type === 'char') return viewChar({ entry, settings, canQuiz, looks, from });
   const m = entry.common_mistake;
   return `${backBar('#/')}
   ${wordHead(entry, settings)}
@@ -157,12 +157,37 @@ export function viewCard({ entry, settings, canQuiz = hasQuiz(entry), looks = nu
   ${(entry.examples || []).map((ex, i) => `<div class="card line"><p class="ex">${hl(ex, entry.word)}</p>${speakBtn(ex, `朗讀例句${i + 1}`)}</div>`).join('')}
   ${entry.pattern ? `<p class="note-line"><span class="label">造句公式</span>${hl(entry.pattern, entry.word)}</p>` : ''}
   ${m && m.wrong && m.right ? `<p class="note-line"><span class="label">常寫錯</span>${mistakeHtml(m)}</p>` : ''}
-  ${canQuiz ? `<a class="btn primary block" href="#/q1/${enc(entry.word)}">小測驗</a>` : ''}`;
+  ${canQuiz ? `<a class="btn primary block" href="#/q1/${enc(entry.word)}">小測驗</a>` : ''}
+  ${extHtml(entry, ext, settings)}`;
+}
+
+// ───────── 延伸挑戰 ─────────
+// 詞裡的字有整理好的多音字或形近字練習時，列在詞語卡最下面。
+// ext：[{ char, index, kinds: ['poly', 'look'], doneKinds, done }]，點格子先打開那個字的字卡；
+// 拿過挑戰貼紙的練習打勾，全部拿過時右上角寫「做過了」
+const EXT_KIND = { poly: '讀音', look: '形近字' };
+export function extHtml(entry, ext, settings) {
+  if (!ext || !ext.length) return '';
+  const syl = settings.zhuyin ? syllables(entry) : null;
+  const per = syl && syl.length === [...entry.word].length;
+  const tiles = ext.map((x) => `<a class="xtile" href="#/w/${enc(x.char)}/${enc(entry.word)}">${x.done ? `<span class="xdone">${icon.check}做過了</span>` : ''}<span class="tile-top"><span class="tile-ch">${esc(x.char)}</span>${per && syl[x.index] ? `<span class="tile-zy">${esc(syl[x.index])}</span>` : ''}</span><span class="muted small xkinds">${x.kinds.map((k) => ((x.doneKinds || []).includes(k) && !x.done ? `<span class="xk">${icon.check}${EXT_KIND[k]}</span>` : EXT_KIND[k])).join('・')}</span></a>`).join('');
+  return `<section class="xsec"><h2 class="sec">延伸挑戰</h2><p class="muted small xsub">詞裡的字也有整理好的練習，有空可以挑戰。</p><div class="xtiles">${tiles}</div></section>`;
+}
+
+// 延伸挑戰練完的獎勵：達標給挑戰貼紙（每組一次），沒達標鼓勵再練
+export function challengeHtml(c) {
+  if (!c) return '';
+  if (c.got) {
+    const s = CHALLENGE_STICKERS.find((x) => x.id === c.got);
+    return `<div class="reward">${sticker(s.id, 64, s.name)}<div><p class="rt">延伸挑戰獎勵</p><p class="rn">挑戰貼紙：${esc(s.name)}</p><p class="muted small">挑戰貼紙收集 ${c.owned} / ${CHALLENGE_TOTAL}</p></div></div>`;
+  }
+  if (c.had) return '<p class="muted small">這一組的挑戰貼紙已經拿過了。</p>';
+  return '<p class="reward-hint">答對八成就能拿到挑戰貼紙。把錯的再練一次，達標一樣算。</p>';
 }
 
 // ───────── 字卡 ─────────
 // looks：這個字在形近字資料裡的那一組（有的話取代 AI 寫的形近字）
-function viewChar({ entry, settings, canQuiz, looks = null }) {
+function viewChar({ entry, settings, canQuiz, looks = null, from = null }) {
   const readings = (settings.zhuyin && entry.zhuyin && entry.zhuyin.readings) || [];
   const rw = entry.reading_words || [];
   const single = readings.length === 1 ? `<span class="zy-big">${esc(readings[0].bopomofo)}</span>` : '';
@@ -174,13 +199,14 @@ function viewChar({ entry, settings, canQuiz, looks = null }) {
     ? `<section class="anchor"><h2>${esc(entry.lookalike_title || '看偏旁，就分得清')}</h2><div class="tiles">${ai.map((l) => `<div class="tile${l.char === entry.word ? ' on' : ''}"><span class="tile-top"><span class="tile-ch">${esc(l.char)}</span>${settings.zhuyin && l.zhuyin ? `<span class="tile-zy">${esc(l.zhuyin)}</span>` : ''}</span><span>${esc(l.part)}</span><span class="muted">${esc(l.hint)}${l.word ? ` → ${esc(l.word)}` : ''}</span></div>`).join('')}</div></section>`
     : anchorBlock(entry.anchor);
   const words = entry.common_words || [];
-  return `${backBar('#/')}
+  const tail = from ? `/${enc(from)}` : '';
+  return `${backBar(from ? `#/w/${enc(from)}` : '#/')}
   <section class="card charhead"><span class="bigchar">${esc(entry.word)}</span><div class="zy-row">${single}${speakBtn(entry.word, '聽發音', true)}</div>${multi}</section>
   <h2 class="sec">意思</h2>
   <div class="card line"><p>${esc(entry.meaning)}</p>${speakBtn(entry.meaning, '朗讀意思')}</div>
   ${words.length ? `<h2 class="sec">常用詞</h2><div class="chips">${words.map((w) => `<a class="chip white" href="#/w/${enc(w)}">${esc(w)}</a>`).join('')}</div>` : ''}
   ${anchor}
-  ${looks ? `<a class="btn primary block" href="#/lp/${looks.unit}/${enc(entry.word)}">形近字練習</a>` : ''}
+  ${looks ? `<a class="btn primary block" href="#/lp/${looks.unit}/${enc(entry.word)}${tail}">形近字練習</a>` : ''}
   ${canQuiz ? `<a class="btn ${looks ? 'secondary block tight' : 'primary block'}" href="#/q1/${enc(entry.word)}">小測驗</a>` : ''}`;
 }
 
@@ -389,6 +415,18 @@ export function viewMe({ state, mode }) {
   <p class="muted small rule">小測驗答對，或錯題複習答對，就算學會一個</p>
   <div class="ladder">${ladder}</div>
   <div class="row-between sec-row"><span class="strong">貼紙收藏</span><span class="muted">${owned.length} / ${STICKER_TOTAL}</span></div>
+  <div class="stickers">${tiles}</div>
+  ${challengeShelf(state)}`;
+}
+
+// 「我的」：挑戰貼紙另外一排
+function challengeShelf(state) {
+  const owned = CHALLENGE_STICKERS.filter((s) => state.stickers[s.id]);
+  const left = CHALLENGE_TOTAL - owned.length;
+  const tiles = owned.map((s) => `<div class="stile">${sticker(s.id, 44, s.name)}<span>${esc(s.name)}</span></div>`).join('')
+    + (left > 0 ? `<div class="stile locked">${icon.lock}<span>還有 ${left} 張</span></div>` : '');
+  return `<div class="row-between sec-row"><span class="strong">挑戰貼紙</span><span class="muted">${owned.length} / ${CHALLENGE_TOTAL}</span></div>
+  <p class="muted small rule">延伸挑戰的一組練習答對八成，就拿到一張</p>
   <div class="stickers">${tiles}</div>`;
 }
 
@@ -422,17 +460,18 @@ export function polyReadings(ch, poly) {
 }
 
 // 多音字的字卡：讀音區取代「意思」和「常用詞」；形近字區優先用形近字資料，沒有才用 AI 寫的
-export function viewPolyChar({ ch, poly, entry, settings, canQuiz, looks = null }) {
+export function viewPolyChar({ ch, poly, entry, settings, canQuiz, looks = null, from = null }) {
+  const tail = from ? `/${enc(from)}` : '';
   const ai = ((entry && entry.lookalikes) || []).filter((l) => l && l.char);
   const anchor = looks ? lookAreaHtml(looks, ch, settings) : ai.length >= 2
     ? `<section class="anchor"><h2>${esc(entry.lookalike_title || '看偏旁，就分得清')}</h2><div class="tiles">${ai.map((l) => `<div class="tile${l.char === ch ? ' on' : ''}"><span class="tile-top"><span class="tile-ch">${esc(l.char)}</span>${settings.zhuyin && l.zhuyin ? `<span class="tile-zy">${esc(l.zhuyin)}</span>` : ''}</span><span>${esc(l.part)}</span><span class="muted">${esc(l.hint)}${l.word ? ` → ${esc(l.word)}` : ''}</span></div>`).join('')}</div></section>`
     : '';
-  return `${backBar('#/')}
+  return `${backBar(from ? `#/w/${enc(from)}` : '#/')}
   <section class="card charhead"><span class="bigchar">${esc(ch)}</span></section>
   ${polyReadings(ch, poly)}
   ${anchor}
-  <a class="btn primary block" href="#/pp/${poly.unit}/${enc(ch)}">讀音練習</a>
-  ${looks ? `<a class="btn secondary block tight" href="#/lp/${looks.unit}/${enc(ch)}">形近字練習</a>` : ''}
+  <a class="btn primary block" href="#/pp/${poly.unit}/${enc(ch)}${tail}">讀音練習</a>
+  ${looks ? `<a class="btn secondary block tight" href="#/lp/${looks.unit}/${enc(ch)}${tail}">形近字練習</a>` : ''}
   ${canQuiz && entry ? `<a class="btn secondary block tight" href="#/q1/${enc(ch)}">小測驗</a>` : ''}`;
 }
 
@@ -502,9 +541,10 @@ export function viewPracticeDone({ pp }) {
     const z = m.q.type === 'odd' ? `讀 ${esc(m.q.readings[m.q.answer])}` : `<s>${esc(m.picked)}</s>${esc(m.q.answer)}`;
     return `<div class="mrow"><span class="mw">${esc(w)}</span><span class="mz">${z}</span>${speakBtn(w, `聽「${w}」`)}</div>`;
   }).join('');
-  const back = pp.from ? ['回到字卡', `#/w/${enc(pp.from)}`] : ['回到列表', '#/pl'];
+  const back = pp.from ? ['回到字卡', `#/w/${enc(pp.from)}${pp.ext ? `/${enc(pp.ext)}` : ''}`] : ['回到列表', '#/pl'];
   return `${backBar(pp.back, back[0])}
   <div class="done-head">${mascot(pp.misses.length ? 'book' : 'plain', 72)}<div><h1>這一組練完了</h1><p>答對 <span class="hl score">${n} / ${pp.qs.length}</span></p></div></div>
+  ${challengeHtml(pp.chal)}
   ${pp.misses.length ? `<h2 class="sec">再看一次答錯的</h2>${rows}<p class="muted small">這些詞已經加進錯題本。</p>` : '<p>全部答對，這一組的讀音你都分得清了。</p>'}
   ${pp.misses.length ? '<button type="button" class="btn primary block" data-act="ppRetry">錯的再練一次</button>' : ''}
   <a class="btn ${pp.misses.length ? 'secondary block tight' : 'primary block'}" href="${back[1]}">${back[0]}</a>`;
@@ -641,9 +681,10 @@ export function viewLookDone({ lp }) {
     const mark = m.q.type === 'odd' ? `用「${esc(m.q.char)}」` : `${m.picked && m.picked !== m.q.answer ? `<s>${esc(m.picked)}</s>` : ''}${esc(m.q.answer)}`;
     return `<div class="mrow"><span class="mw">${esc(m.word)}</span><span class="mz">${mark}</span>${speakBtn(m.word, `聽「${m.word}」`)}</div>`;
   }).join('');
-  const back = lp.from ? ['回到字卡', `#/w/${enc(lp.from)}`] : ['回到列表', '#/ll'];
+  const back = lp.from ? ['回到字卡', `#/w/${enc(lp.from)}${lp.ext ? `/${enc(lp.ext)}` : ''}`] : ['回到列表', '#/ll'];
   return `${backBar(lp.back, back[0])}
   <div class="done-head">${mascot(lp.misses.length ? 'book' : 'plain', 72)}<div><h1>這一組練完了</h1><p>答對 <span class="hl score">${n} / ${lp.qs.length}</span></p></div></div>
+  ${challengeHtml(lp.chal)}
   ${lp.misses.length ? `<h2 class="sec">再看一次答錯的</h2>${rows}<p class="muted small">這些詞已經加進錯題本。</p>` : '<p>全部答對，這一組的字你都分得清了。</p>'}
   ${lp.misses.length ? '<button type="button" class="btn primary block" data-act="lpRetry">錯的再練一次</button>' : ''}
   <a class="btn ${lp.misses.length ? 'secondary block tight' : 'primary block'}" href="${back[1]}">${back[0]}</a>`;
