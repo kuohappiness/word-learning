@@ -2,7 +2,7 @@
 import * as V from './views.js';
 import * as S from './store.js';
 import { fetchEntry, fetchQuiz, fetchFeedback, modeOf } from './api.js';
-import { providerOf, hasQuiz } from './engine.js';
+import { providerOf, hasQuiz, dropSentencesWithoutWord } from './engine.js';
 import { loadPoly, unitQuestions, unitList, reviewQuestion, questionWord, polyChar } from './poly.js';
 
 const cfg = window.WL_CONFIG || {};
@@ -84,7 +84,7 @@ function needsSetup() {
 // ───────── 取得字詞內容（先看本機，再問 Worker）─────────
 async function withEntry(word, cb) {
   const age = state.settings.age;
-  const cached = (current && current.word === word && current.age === age) ? current : S.entryGet(word, age);
+  const cached = (current && current.word === word && current.age === age) ? current : dropSentencesWithoutWord(S.entryGet(word, age));
   if (cached) {
     current = cached;
     cb(cached);
@@ -214,7 +214,7 @@ function routePolyChar(ch, poly) {
     if (location.hash !== myHash) return;
     paint(V.viewPolyChar({ ch, poly, entry, settings: state.settings, canQuiz: !!entry && (hasQuiz(entry) || canMakeQuiz()) }), 'home');
   };
-  const cached = (current && current.word === ch && current.age === age) ? current : S.entryGet(ch, age);
+  const cached = (current && current.word === ch && current.age === age) ? current : dropSentencesWithoutWord(S.entryGet(ch, age));
   S.touchWord(state, ch, 'char');
   persist();
   draw(cached);

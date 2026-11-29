@@ -33,7 +33,7 @@ export const SYSTEM_CARD = `${HEADER}
 【編寫原則】
 1. meaning：一句白話解釋，用字比學生程度更簡單；不用更難的詞解釋，也不用這個字詞本身解釋。
 2. anchor：只給一個最好記的記憶錨點。kind 是 scene（以吉祥物「糰糰」——一顆白色湯圓——為主角、誇張但貼切的小場景）、split（字形拆解）、contrast（和容易搞混的字詞對比）、story（成語典故濃縮）、life（連結學生年齡的生活經驗）其中之一。scene 寫一兩句話。mnemonic 是一句口訣，格式像「迫不及待 ＝ 人心裡急，等不了」。如果提供了「容易搞混」的字詞，優先用 contrast，把差別收成一句口訣。
-3. examples：兩句，情境不同；句子裡要有原因和動作，讓人光看上下文就猜得出意思，換成別的詞就不通。
+3. examples：兩句，情境不同；每一句都必須原封不動、連續地寫出目標字詞（不可以拆開、改字、換成近義詞或只用其中幾個字）。句子裡要有原因和動作，讓人光看上下文就猜得出目標字詞的意思；如果把目標字詞換成別的詞，句子就不通。
 4. pattern：一個造句公式，例如「迫不及待地＋馬上做某件事」。
 5. common_mistake：只有常見錯字或常見誤用時才填，例如 {"wrong":"迫不急待","right":"迫不及待"}；否則填 null。
 
@@ -54,7 +54,8 @@ export const SYSTEM_QUIZ = `${HEADER}
 學習卡已經寫好了（會提供給你），這一次只出「小測驗」和「還是不懂時」的內容。
 
 【小測驗】
-- quiz_usage：correct 是正確使用目標字詞的一句；wrong 是讀起來通順、但意思用錯的一句（考理解，不是挑語病）。兩句都不可以和學習卡的例句重複。why_right 用一句話說明 correct 為什麼對；explain 用一句話說明 wrong 錯在哪裡，盡量呼應學習卡的口訣。錯的明顯程度依年齡調整，年紀越大越細微。
+- 所有句子（quiz_usage 的 correct 和 wrong、extra.more_examples）都必須原封不動、連續地寫出目標字詞，不可以拆開、改字或換成近義詞。quiz_compare 的句子則用「＿＿」代替答案。
+- quiz_usage：correct 是正確使用目標字詞的一句；wrong 是有寫出目標字詞、讀起來通順、但意思用錯的一句（考理解，不是挑語病）。兩句都不可以和學習卡的例句重複。why_right 用一句話說明 correct 為什麼對；explain 用一句話說明 wrong 錯在哪裡，盡量呼應學習卡的口訣。錯的明顯程度依年齡調整，年紀越大越細微。
 - quiz_compare：pair 是 [目標字詞, 容易混淆的另一個]。如果提供了「容易搞混」的字詞，一定從裡面挑一個。沒有的話：字 → 形近字或同音易混的字；詞 → 意思相近但用法不同，或反義詞；成語 → 長得像的成語，或意思相反的成語；有辭典列的近義詞或反義詞時，優先從裡面挑適合學生程度的。items 給四句，每句剛好有一個「＿＿」空格，其中兩句的答案是目標字詞、兩句的答案是另一個；答案放進空格後要通順正確，放錯就明顯不對。contrast 用很短的話對照兩者，例如 {"迫不及待":"人心裡急，等不了","迫在眉睫":"事情急，就在眼前"}。explain 用一句話說明兩者的差別。
 
 【還是不懂時】
@@ -68,7 +69,7 @@ export const SYSTEM_QUIZ = `${HEADER}
 
 export const SYSTEM_SENTENCE = `你是溫和的國語老師「糰糰」，幫台灣 10–16 歲的學生看他用指定字詞造的句子。一律使用繁體中文和台灣用語。
 只輸出一個 JSON 物件，不要其他文字：
-{"ok":true 或 false,"praise":"一句具體的鼓勵，說出寫得好的地方","note":"用法錯了就用一句話說明哪裡不對；用法正確就填空字串","suggestion":"改得更通順或用法正確的一句；原句已經很好就給一個更生動的版本"}
+{"ok":true 或 false,"praise":"一句具體的鼓勵，說出寫得好的地方","note":"用法錯了就用一句話說明哪裡不對；用法正確就填空字串","suggestion":"改得更通順或用法正確的一句；原句已經很好就給一個更生動的版本。這一句一定要原封不動地寫出目標字詞"}
 - ok 表示目標字詞的用法是否正確。
 - 語氣溫和，不嘲笑；用字符合學生年齡。
 - 如果句子內容不適合兒少，praise 改成提醒換一個主題，suggestion 給一個適合的例句。`;
@@ -253,10 +254,27 @@ export async function lookupDict(word, env = {}) {
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 const strList = (v, n) => (Array.isArray(v) ? v.map(str).filter(Boolean).slice(0, n) : []);
 
+// 例句一定要完整出現目標字詞；AI 偶爾會拆開、改字或換成近義詞，這種句子直接丟掉
+export const hasWord = (sentence, word) => !!word && String(sentence || '').replace(/\s+/g, '').includes(word);
+const withWord = (v, word, n) => strList(v, 8).filter((s) => hasWord(s, word)).slice(0, n);
+
+// 舊版存在裝置上的內容可能有沒出現目標字詞的句子，讀出來時也清一次
+export function dropSentencesWithoutWord(entry) {
+  if (!entry || !OK_TYPES.includes(entry.type) || !entry.word) return entry;
+  const w = entry.word;
+  if (Array.isArray(entry.examples)) entry.examples = entry.examples.filter((s) => hasWord(s, w));
+  if (entry.extra && Array.isArray(entry.extra.more_examples)) {
+    entry.extra.more_examples = entry.extra.more_examples.filter((s) => hasWord(s, w));
+  }
+  const q = entry.quiz_usage;
+  if (q && !(hasWord(q.correct, w) && hasWord(q.wrong, w))) entry.quiz_usage = null;
+  return entry;
+}
+
 export function normalizeQuiz(raw, word, type) {
   raw = raw || {};
   const qu = raw.quiz_usage || {};
-  const quiz_usage = str(qu.correct) && str(qu.wrong)
+  const quiz_usage = hasWord(qu.correct, word) && hasWord(qu.wrong, word)
     ? { correct: str(qu.correct), wrong: str(qu.wrong), why_right: str(qu.why_right), explain: str(qu.explain) }
     : null;
 
@@ -286,7 +304,7 @@ export function normalizeQuiz(raw, word, type) {
   return {
     quiz_usage,
     quiz_compare,
-    extra: { simpler: str(x.simpler), alt_anchor: alt, more_examples: strList(x.more_examples, 2) },
+    extra: { simpler: str(x.simpler), alt_anchor: alt, more_examples: withWord(x.more_examples, word, 2) },
     story: type === 'idiom' ? (str(raw.story) || null) : null,
   };
 }
@@ -316,7 +334,7 @@ export function normalizeEntry(raw, word, dict) {
     type: t,
     meaning: str(raw.meaning),
     anchor,
-    examples: strList(raw.examples, 2),
+    examples: withWord(raw.examples, word, 2),
     pattern: str(raw.pattern),
     common_mistake: cm,
     ...normalizeQuiz(raw, word, t),
@@ -338,13 +356,13 @@ export function cardProblems(entry) {
   if (!OK_TYPES.includes(entry.type)) return [];
   const p = [];
   if (!entry.meaning) p.push('缺少 meaning');
-  if (entry.examples.length < 2) p.push('examples 要兩句');
+  if (entry.examples.length < 2) p.push(`examples 要兩句，而且每一句都要原封不動地寫出「${entry.word}」`);
   return p;
 }
 
 export function quizProblems(entry) {
   const p = [];
-  if (!entry.quiz_usage) p.push('quiz_usage 不完整');
+  if (!entry.quiz_usage) p.push('quiz_usage 不完整：correct 和 wrong 都要原封不動地寫出目標字詞');
   if (!entry.quiz_compare) p.push('quiz_compare 不完整：pair 第一個要是目標字詞，items 每句要有「＿＿」，兩個答案都要出現');
   return p;
 }
@@ -455,7 +473,8 @@ export async function buildCard({ word, age, apiKey, provider, models, env = {},
   const issues = entry ? cardProblems(entry) : ['輸出不是合法的 JSON'];
   if (issues.length) {
     const retried = await ask(`${prompt}\n\n上一次的輸出有問題：${issues.join('；')}。請重新輸出完整的 JSON。`);
-    if (retried) entry = retried;
+    // 重寫的版本沒有比較好時，保留第一次的（例句不合格的已經丟掉，寧可少一句也不放錯的）
+    if (retried && (!entry || cardProblems(retried).length <= issues.length)) entry = retried;
   }
   if (!entry) throw new EngineError('server', 0, 'bad json');
   // AI 說是打錯字時，建議的寫法要辭典裡真的有，才提示給孩子
@@ -500,5 +519,6 @@ export async function buildFeedback({ word, sentence, age, apiKey, provider, mod
   const text = await callModel({ apiKey, provider, models, system: SYSTEM_SENTENCE, user, maxTokens: 600, browser });
   let raw;
   try { raw = parseJson(text); } catch { throw new EngineError('server', 0, 'bad json'); }
-  return { ok: raw.ok === true, praise: str(raw.praise), note: str(raw.note), suggestion: str(raw.suggestion) };
+  const suggestion = hasWord(raw.suggestion, word) ? str(raw.suggestion) : '';
+  return { ok: raw.ok === true, praise: str(raw.praise), note: str(raw.note), suggestion };
 }
