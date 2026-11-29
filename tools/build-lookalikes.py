@@ -49,7 +49,13 @@ def word_zhuyin(D, w, ch, prefer=None, aliases=None):
     """回傳 (這個字在詞裡的讀音, 整個詞的注音, 說明)。"""
     if len(w) == 1:
         return None, None, '單字'
-    return poly.resolve(D, w, ch, prefer=prefer, aliases=aliases)
+    syl, full, how = poly.resolve(D, w, ch, prefer=prefer, aliases=aliases)
+    if syl is None and how == '辭典查不到':
+        # 辭典沒收這個詞或短語：這個字在辭典只有一個讀音時，就用那個讀音（整詞不標注音）
+        only = [r['b'] for r in D.char_readings(ch) if not r['variant']]
+        if len(only) == 1:
+            return only[0], None, '單一讀音'
+    return syl, full, how
 
 
 def char_zhuyin(D, ch):
@@ -97,6 +103,8 @@ def build(D, units):
                             issue(u, '讀音不同', ch, f'「{w}」書上標 {B}，辭典讀 {syl}')
                         elif st == 'missing' and len(w) > 1:
                             issue(u, '辭典查不到', ch, f'「{w}」：{how}')
+                        if how == '單一讀音':
+                            st = 'phrase' if st != 'conflict' else st
                         rs['words'].append({'w': w, 'zhuyin': full, 'status': st})
                         if st != 'conflict':
                             app_words.append({'w': w, 'zhuyin': full})
@@ -214,7 +222,7 @@ def build(D, units):
     return app, review, issues
 
 
-STATUS = {'ok': '', 'neutral': ' ✓ 輕聲', 'conflict': ' ✗ 讀音不同', 'missing': ' ？ 辭典無此詞'}
+STATUS = {'ok': '', 'phrase': '（短語，辭典未收）', 'neutral': ' ✓ 輕聲', 'conflict': ' ✗ 讀音不同', 'missing': ' ？ 辭典無此詞'}
 TYPES = {'fill': '填入正確的字', 'idiom': '詞語填字', 'fix': '改錯字', 'odd': '哪個字不同', 'build': '部件組字'}
 
 
