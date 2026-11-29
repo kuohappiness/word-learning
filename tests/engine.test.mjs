@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { buildEntry, buildCard, buildQuiz, lookupDict, normalizeEntry, shardOf, providerOf, lookalikeZhuyin, confusablesOf } from '../js/engine.js';
+import { buildEntry, buildCard, buildQuiz, lookupDict, normalizeEntry, normalizeQuiz, dropSentencesWithoutWord, shardOf, providerOf, lookalikeZhuyin, confusablesOf } from '../js/engine.js';
 import { DEMO } from '../js/demo.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -135,4 +135,57 @@ test('形近字卡片的注音來自辭典，多音字依常用詞判斷', async
   assert.equal(await lookalikeZhuyin('行', '銀行', DICT), 'ㄏㄤˊ');
   // 多音字又沒有常用詞可以判斷：不標
   assert.equal(await lookalikeZhuyin('行', '', DICT), null);
+});
+
+test('例句沒有完整寫出目標字詞就丟掉，並請 AI 重寫', async () => {
+  const prompts = [];
+  let n = 0;
+  mockFetch((body) => {
+    prompts.push(body.messages.at(-1).content);
+    n += 1;
+    const examples = n === 1
+      ? ['弟弟等不及要去遊樂園。', '聽到下課鐘，大家迫不及待衝出教室。']
+      : ['聽到要去遊樂園，弟弟迫不及待地換好衣服。', '聽到下課鐘，大家迫不及待衝出教室。'];
+    return JSON.stringify({ type: 'idiom', meaning: '急得不能再等。', examples });
+  });
+  const e = await buildCard({ word: '迫不及待', age: '10-11', apiKey: 'k', env: DICT });
+  assert.equal(n, 2, '例句不合格要重寫一次');
+  assert.ok(prompts[1].includes('原封不動地寫出「迫不及待」'));
+  assert.equal(e.examples.length, 2);
+  assert.ok(e.examples.every((s) => s.includes('迫不及待')));
+});
+
+test('重寫後還是不合格：只留下有寫出目標字詞的例句', async () => {
+  mockFetch(JSON.stringify({ type: 'word', meaning: '分清楚。', examples: ['他分得清兩種花。', '在黑暗中很難辨認方向。'] }));
+  const e = await buildCard({ word: '辨認', age: '10-11', apiKey: 'k', env: DICT });
+  assert.deepEqual(e.examples, ['在黑暗中很難辨認方向。']);
+});
+
+test('測驗句和更多例句也要寫出目標字詞', () => {
+  const q = normalizeQuiz({
+    quiz_usage: { correct: '他迫不及待打開禮物。', wrong: '他很急著吃飯。' },
+    extra: { more_examples: ['放學了，她迫不及待跑回家。', '他很急。'] },
+  }, '迫不及待', 'idiom');
+  assert.equal(q.quiz_usage, null);
+  assert.deepEqual(q.extra.more_examples, ['放學了，她迫不及待跑回家。']);
+});
+
+test('裝置上舊的內容讀出來時，也會清掉沒寫出目標字詞的句子', () => {
+  const e = dropSentencesWithoutWord({
+    word: '辨', type: 'char',
+    examples: ['請你分辨這兩種花。', '他們爭論了好久。'],
+    quiz_usage: { correct: '我分辨得出來。', wrong: '他們爭了好久。' },
+    extra: { more_examples: ['辨認方向。', '看清楚。'] },
+  });
+  assert.deepEqual(e.examples, ['請你分辨這兩種花。']);
+  assert.equal(e.quiz_usage, null);
+  assert.deepEqual(e.extra.more_examples, ['辨認方向。']);
+});
+
+test('試用模式的內容，例句都有寫出目標字詞', () => {
+  for (const [w, d] of Object.entries(DEMO)) {
+    for (const s of [...d.examples, ...d.extra.more_examples, d.quiz_usage.correct, d.quiz_usage.wrong]) {
+      assert.ok(s.includes(w), `${w}：${s}`);
+    }
+  }
 });
