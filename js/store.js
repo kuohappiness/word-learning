@@ -14,7 +14,7 @@ export const AGES = [
   { id: '15-16', label: '15–16 歲', sub: '高中' },
 ];
 
-// 目前畫好 16 張；說明書暫定總共 30 張，之後再補。
+// 目前畫好 19 張；說明書暫定總共 30 張，之後再補。
 export const STICKERS = [
   { id: 'snail', name: '兜風糰糰', caption: '糰糰開心到騎蝸牛去兜風了' },
   { id: 'egg', name: '荷包蛋糰糰', caption: '糰糰開心到頭上煎了一顆荷包蛋' },
@@ -32,6 +32,9 @@ export const STICKERS = [
   { id: 'bubble', name: '泡泡糰糰', caption: '糰糰躲進肥皂泡泡裡飄來飄去' },
   { id: 'slide', name: '溜滑梯糰糰', caption: '糰糰從溜滑梯上咻一聲溜下來' },
   { id: 'kite', name: '風箏糰糰', caption: '糰糰在草地上放了一只大風箏' },
+  { id: 'hammock', name: '吊床糰糰', caption: '糰糰躺在吊床上曬太陽' },
+  { id: 'balloon', name: '氣球糰糰', caption: '糰糰抓著三顆氣球差點飛起來' },
+  { id: 'sunflower', name: '比身高糰糰', caption: '糰糰戴著紙帽子跟向日葵比身高' },
 ];
 export const STICKER_TOTAL = 30;
 
